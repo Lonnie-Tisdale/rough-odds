@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rough Odds • World Tour 08</title>
+<title>Rough Odds • World Tour Classic</title>
 <style>
 *{box-sizing:border-box}
 :root{--navy:#091838;--ocean:#113467;--lake:#13528b;--line:#34527a;--mint:#42ede1;--paper:#fff6da;--gold:#ffc339;--red:#ff746a;color-scheme:dark;font-family:'Segoe UI',Arial,sans-serif;font-size:clamp(14px,min(1.33vw,2.2vh),19px)}
@@ -564,6 +564,106 @@ body :is(#game,#studio) .roMusic[aria-pressed=false]{color:var(--sub)}
 @media(max-width:730px){#headline .display{font-size:.83rem}#headline>div{max-width:53%}#headline small{font-size:.67rem}}
 
 
+/* World Tour studio finish. Editor layout and opening film only. */
+html:has(#splash:not([hidden])),body:has(#splash:not([hidden])),#splash{background:#000}
+#splash{display:block;overflow:hidden;isolation:isolate}
+#splash .studio{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;opacity:0;animation:none;background:#e2e6ef}
+#splash .studio.visible{animation:curtain 1.1s ease-in-out both}
+#splash .studio img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
+#splash .studio .spill{object-fit:cover;filter:blur(30px) saturate(.35);transform:scale(1.14);opacity:.24}
+#splash .studio .credit{bottom:max(2.3%,env(safe-area-inset-bottom));top:auto;font-size:clamp(10px,min(.92cqw,1.55dvh),20px);text-shadow:0 1px 4px #fff}
+#splash .studio button{position:absolute;bottom:max(2%,env(safe-area-inset-bottom));right:1.66%;z-index:1}
+#splash .studio:not(.visible) .bar i{animation:none}
+@keyframes curtain{from,9%{opacity:0}to{opacity:1}}
+@media(max-aspect-ratio:9/10){
+ #splash .studio .credit{bottom:12%;width:min(78%,300px)}
+ #splash .studio button{bottom:3.8%;right:4%}
+}
+@media(prefers-reduced-motion:reduce){#splash .studio.visible{animation:none;opacity:1}}
+#studio{position:relative;container-type:inline-size;max-width:1540px}
+#studio .top{padding:.76em 1em;gap:.55em}
+#studio .top h2{margin-right:.33em}
+#studio .top #ename{width:11em}
+#studio .top button:not(.roMusic,.roSound){padding:.58em .78em}
+#studio .holes{padding:.63em 1em;gap:.41em}
+#studio .holes button{padding:.39em 0}
+#studio .work{display:block}
+#studio .workspace{padding:.8em 1em .45em}
+#studio .bar:has(#eroute) h3{margin-right:.18em}
+#studio .bar:has(#eroute) button{padding:.49em .9em}
+#studio #eroute svg{width:1.22em;height:1.22em}
+#studio #eroute,#studio #assistantTab{gap:.4em}
+#studio .workspace .world{width:100%;max-width:none;height:clamp(234px,min(32cqw,calc(100svh - 448px)),482px);margin:.84em 0;border-radius:.75em;isolation:isolate}
+#studio #design,#studio #pointerLayer{height:100%;width:100%}
+#studio #feedback{position:absolute;bottom:.66em;left:50%;transform:translateX(-50%);z-index:2;max-width:92%;color:var(--ink);font:600 .93em/1.34 'Segoe UI',sans-serif;padding:.55em 1em;background:#fffffff0;box-shadow:0 2px 10px #13283738;border-radius:.68em;pointer-events:none}
+#studio .workspace .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.48em .57em}
+#studio .workspace .tools button{font-size:1em;padding:.71em .57em;display:flex;flex-direction:row;gap:.7em}
+#studio .workspace .tools svg{width:1.4em;height:1.4em;stroke-width:2.05}
+#studio .workspace .bar.settings,#studio .workspace .bar.scenery{display:flex;justify-content:space-between;gap:.45em .75em;font-size:.93em;margin-top:.75em;padding-top:.68em}
+#studio .workspace .bar label{font-weight:650;gap:.55em}
+#studio .settings output{display:inline-block;text-align:center;min-width:1.65em;color:var(--ruby);font-weight:800}
+#studio .settings input[type=range]{width:clamp(74px,9cqw,155px);cursor:pointer}
+#studio .settings #estock{width:1.24em;height:1.24em}
+#studio .workspace .bar.scenery label{flex:auto}
+#studio .workspace .bar.scenery select{flex:auto;max-width:none}
+#studio .workspace .bar.scenery label+label{margin-left:1em}
+#studio #ehint{margin:.58em 0 0!important;min-height:1.45em;font-size:.9em}
+#studio .tail{display:none}
+#studio #helper{position:absolute;top:5em;right:.86em;max-height:calc(100% - 6em);overflow:auto;z-index:6;width:min(465px,95%);background:var(--surface);border:1px solid #b5c8d4;border-top:4px solid #c40918;border-radius:.93em;box-shadow:0 8px 38px #08213855,0 0 0 4px #ffffffc2;gap:.78em}
+#studio #helper #closeHelp{padding:.32em .62em}
+#studio #helper #eview{width:100%;height:auto;max-height:none;border-radius:.5em}
+#studio #helper #elog:empty{display:none}
+#studio .bar [hidden],#studio #helper[hidden]{display:none!important}
+@media(min-width:931px) and (max-height:810px){
+ #studio .workspace{padding:.6em 1em .3em}
+ #studio .workspace .world{height:clamp(214px,min(31cqw,calc(100svh - 409px)),440px);margin:.69em 0}
+ #studio .workspace .tools button{padding:.52em}
+ #studio .workspace .bar:is(.settings,.scenery){padding-top:.56em;margin-top:.61em}
+ #studio .top,#studio .holes{padding-block:.57em}
+}
+@media(max-width:1250px){
+ #studio #esave{display:none}
+ #studio .top #ename{width:9.5em}
+ #studio .top{gap:.43em}
+ #studio .top button:not(.roSound,.roMusic){padding-inline:.66em}
+}
+@media(max-width:1040px){
+ #studio .top button:not(.roSound,.roMusic){padding-inline:.53em}
+ #studio .top h2{font-size:1.21em}
+ #studio .top #ename{width:8em}
+ #studio .workspace .bar.settings{justify-content:flex-start}
+}
+@media(max-width:930px){
+ #studio .top{justify-content:center}
+ #studio .top #ename{flex:1;max-width:none}
+ #studio .top .push{margin-left:0}
+ #studio .holes{gap:.38em}
+ #studio .bar:has(#eroute) button{padding:.54em .6em}
+ #studio .workspace .world{height:31cqw}
+ #studio #helper{position:fixed;top:4%;right:3%;max-height:92%;width:min(460px,94%)}
+ #studio .workspace .tools button{flex-direction:column;gap:.17em;font-size:.92em;padding:.5em .12em}
+ #studio .workspace .bar.scenery label+label{margin:0}
+ #studio .bar.scenery select{min-width:0}
+}
+@media(max-width:650px){
+ #studio .top,#studio .holes,#studio .workspace{padding:.58em}
+ #studio .workspace .world{height:42cqw}
+ #studio .top h2{font-size:1.13em}
+ #studio .top #ename{min-width:9em}
+ #studio .workspace .tools{gap:.43em}
+ #studio .workspace .tools button{font-size:clamp(10px,2.73vw,14px)}
+ #studio #eroute{margin:0}
+ #studio .workspace>.bar:first-child{gap:.38em}
+ #studio .workspace>.bar:first-child #edist{min-width:60%;flex:1}
+ #studio .workspace>.bar:first-child button{font-size:.86em}
+ #studio .workspace .bar.scenery label{width:100%;justify-content:space-between}
+ #studio .workspace .bar.scenery select{max-width:67%}
+ #studio .settings input[type=range]{width:19vw}
+ #studio #ehint{font-size:.83em}
+}
+
+@media(min-width:931px) and (min-height:811px){#studio .workspace .world{height:clamp(230px,min(32cqw,calc(100svh - 518px)),482px)}} @media(min-width:931px) and (max-width:1120px){#studio .workspace .world{height:min(31cqw,calc(100svh - 468px))}} @media(max-width:650px){#studio .workspace .tools button{min-width:0}}
+
 </style>
 </head>
 <body>
@@ -684,6 +784,14 @@ const clubs = {
   Rescue: n => n+' free respin'+(n>1?'s':'')+' this hole. Use these first.'
 };
 const FETCH_CHANCE = .20;
+const CROC_CHANCE = .20;
+const crocOdds = Math.round(CROC_CHANCE*100)+'%';
+// Derived from the ball's resting spot. Recompute on load, never serialize.
+const lieType=Symbol('surface');
+const crocRisk=r=>r.croc&&!r.miss&&r.power!=='Chip'&&r.kind!=='Ace';
+const snatched=r=>r.croc&&r.miss&&r.kind!=='Miss';
+const dangerName=k=>k==='water'?'Water':'Sand trap';
+const escapeTip=k=>k==='water'?'One step out. Only an Ace Drive goes farther.':'Drives lose a step. Try a low shot for distance.';
 const fetchOdds = Math.round(FETCH_CHANCE*100)+'%';
 const stock = {Straight:6, Miss:5, Bounce:2, Gopher:2, Jackpot:2, Cart:1, Respin:1, Ace:1};
 const prices = {Trim:6,Spring:5,Polish:7};
@@ -697,6 +805,7 @@ function round(demo=false) {
   return {demo, saves:0, hole:demo?9:1, coins:0, bank:1, weights:{...stock}, polished:[], scores:[]};
 }
 function deal(g,rng=Math.random){
+  delete g[lieType];
   const pool=Object.keys(clubs);
   g.par=g.book?.[g.hole-1]?.par??pars[g.hole-1];g.distance=g.hole===9?9:g.par*2-1;g.left=g.distance;g.cap=g.par+2;
   g.used=0; g.fetched=false; g.crocGone=false; g.pin=false; g.redrew=false; g.shortcut=false; g.cart=false; g.club=null; g.boost=0; g.free=0; g.power=null; g.pending=null;
@@ -715,13 +824,13 @@ const boss=g=>g.hole===9&&g.used===0&&!g.crocGone;
 const angleOf=g=>Number.isFinite(g.loft)?Math.min(75,Math.max(15,g.loft)):45;
 const runner=g=>!boss(g)&&angleOf(g)<35;
 const soft=g=>!boss(g)&&angleOf(g)>=60;
-const driveSteps=g=>boss(g)?4:runner(g)?3:soft(g)?1:2;
+const driveSteps=g=>boss(g)?4:g[lieType]==='water'?1:Math.max(1,(runner(g)?3:soft(g)?1:2)-Number(g[lieType]==='sand'));
 function zones(g){
   return [35-10*perk(g,'Wedge'),boss(g)||runner(g)?70:60,(runner(g)?80:85)+5*perk(g,'Iron')];
 }
 const pinRange=g=>{const lo=zones(g)[0]+2;return [lo,lo+5+perk(g,'Wedge')*2]};
-const pinpoint=(g,p)=>{const [lo,hi]=pinRange(g);return g.left===2&&p>=lo&&p<hi};
-const isPress=g=>g.pending?.kind==='Straight'&&!g.pending.reroll&&g.power==='Drive'&&!g.boost&&driveSteps(g)===2&&g.left>2;
+const pinpoint=(g,p)=>{const [lo,hi]=pinRange(g);return g[lieType]!=='water'&&g.left===2&&p>=lo&&p<hi};
+const isPress=g=>!g[lieType]&&g.pending?.kind==='Straight'&&!g.pending.reroll&&g.power==='Drive'&&!g.boost&&driveSteps(g)===2&&g.left>2;
 function lock(g,level){
   if(g.pending||g.power!==null||!g.club||g.used>=g.cap||!g.left)return false;
   const [a,b,c]=zones(g);
@@ -747,27 +856,31 @@ function draw(g,reroll=false,rng=Math.random){
   }
   throw Error('Invalid wheel total');
 }
-function resolve(g){
+function resolve(g,intercept=false){
   if(!g.pending)return null;
   const {kind,gift,pressed}=g.pending, chip=g.power==='Chip', drive=g.power==='Drive', croc=boss(g);
-  const miss=kind==='Miss'&&!chip&&!soft(g);
-  const boost=drive&&kind==='Straight'?g.boost:0;
+  const miss=intercept||(kind==='Miss'&&!chip&&!soft(g));
+  const boost=drive&&kind==='Straight'&&!miss&&g[lieType]!=='water'?g.boost:0;
   let steps=drive?driveSteps(g):1;
   if(miss)steps=0;
   if(kind==='Ace'&&drive)steps=g.left;
   steps=Math.min(g.left,steps+boost+Number(kind==='Bounce')+Number(pressed&&!miss)+Number(g.pin));
+  if(g[lieType]==='water'&&!(drive&&kind==='Ace'))steps=Math.min(1,steps);
+  if(intercept)steps=0;
   const win=steps===g.left, ace=win&&g.used===0, loss=!win&&g.used+1===g.cap;
-  const wheelCoins=kind==='Jackpot'?4+2*perk(g,'Lucky'):gift==='coins'?2:0;
-  const wheelBank=Number(kind==='Respin'||gift==='bank')+Number(croc&&chip);
+  const wheelCoins=intercept?0:kind==='Jackpot'?4+2*perk(g,'Lucky'):gift==='coins'?2:0;
+  const wheelBank=intercept?0:Number(kind==='Respin'||gift==='bank')+Number(croc&&chip);
   const scoreCoins=win?2+2*Math.max(0,g.par-g.used-1):0;
   const newBank=g.bank+wheelBank+Number(ace);
   const overflow=Math.max(0,newBank-3);
   return {kind,power:g.power,loft:angleOf(g),pressed,pin:g.pin,steps,boost,miss,croc,win,loss,ace,scoreCoins,wheelCoins,wheelBank,
           bank:Math.min(newBank,3),overflow,coins:wheelCoins+scoreCoins+(ace?8:0)+2*overflow,
-          cart:kind==='Cart'&&g.hole!==18,bankGain:Math.min(3,newBank)-g.bank};
+          cart:!intercept&&kind==='Cart'&&g.hole!==18,bankGain:Math.min(3,newBank)-g.bank};
 }
 function commit(g,rng=Math.random){
-  const shot=resolve(g);if(!shot)return null;
+  let shot=resolve(g);if(!shot)return null;
+  // A live croc gets one attempt after Keep. Chips and Aces pass untouched.
+  if(crocRisk(shot)&&rng()<CROC_CHANCE)shot=resolve(g,true);
   g.pending=null;g.power=null;
   // Sample after the player settles the wheel. A preview must never roll Fetch.
   if(shot.croc)g.crocGone=true;
@@ -876,7 +989,7 @@ function meter(){
   const [a,b,c]=zones(g);
   put('bands',[a,b-a,c-b,100-c].map((w,i)=>`<span style="width:${w}%;background:${['#ff8876','#50e8d2','#ffcf43','#ff8876'][i]}"><b>${['Short','Chip 1','Drive '+driveSteps(g),''][i]}</b></span>`).join(''));
   const [lo,hi]=pinRange(g);
-  $('stripe').hidden=g.left!==2;$('stripe').style.left=lo+'%';$('stripe').style.width=(hi-lo)+'%';
+  $('stripe').hidden=g.left!==2||g[lieType]==='water';$('stripe').style.left=lo+'%';$('stripe').style.width=(hi-lo)+'%';
   $('needle').classList.remove('on');$('needle').style.left='0%';
 }
 function fetchPractice(){
@@ -934,7 +1047,7 @@ function draft(restored=false){
   put('menu',`<div class="eyebrow">${g.demo?'One-hole demo':('Hole '+g.hole+' of 18')} &nbsp; / &nbsp; ${Tour.current(g).name} &nbsp; / &nbsp; Par ${g.par}</div><h2>Pick your club</h2>
     <p>${challenges[g.hole]?'<strong>★ Eddie’s challenge</strong> &nbsp; '+challenges[g.hole]+'.<br>':''}You have <strong>${g.cap} shots</strong> to cover <strong>${g.left} steps</strong>. Your club lasts for this hole.</p>
     <div class="choices">${g.hand.map(({name,n},i)=>act('pick'+i,`<span class="label">${i+1} &nbsp; ${n===2?'★ Legendary':'Standard'}</span>${clubMark(name,n===2,i)}<span class="display">${name}</span><p>${clubs[name](n)}</p>`,n===2?'rare':'')).join('')}</div>
-    <p>${boss(g)?'<strong>The Water Hazard.</strong> Chip for a safe step and a respin, or Drive four steps past the crocodile. A Miss on a Drive leaves you at the tee.':'Set your launch angle. Spin for random power or time the meter, then let the wheel decide accuracy.'}</p>`);
+    <p>${boss(g)?'<strong>The Water Hazard.</strong> Chip for a safe step and a respin, or Drive for four. The croc can snatch '+crocOdds+' of clean Drives and Short shots. Aces slip past.':'Set your launch angle. Spin for random power or time the meter, then let the wheel decide accuracy.'}</p>`);
 }
 function ready(){
   phase('ready');hud();land();meter();put('wheelTitle','Shot wheel');hub('Ready','to spin');
@@ -958,7 +1071,7 @@ function frame(){
 function go(){
   if(stage==='ready'){
     meter();phase('meter');SFX.play('power');start=performance.now();
-    cue('Tap again to swing.',g.left===2?'White stripe sinks it. Teal guarantees one step.':boss(g)?'The gold band clears the bend on a hit.':'Stop in the gold band for a Drive.',act('go','Swing','gold'));frame();
+    cue('Tap again to swing.',g[lieType]?escapeTip(g[lieType]):g.left===2?'White stripe sinks it. Teal guarantees one step.':boss(g)?'Teal slips past. Gold risks a croc attack.':'Stop in the gold band for a Drive.',act('go','Swing','gold'));frame();
   }else if(stage==='meter'){
     readMeter(performance.now());lock(g,level);roll(false);
   }
@@ -1000,6 +1113,14 @@ function landed(){
     put('details','<b>'+ (100-risk)+'% to '+(g.left===3?'finish':'move 3+')+' · '+risk+'% for zero</b><br>Press uses '+(g.free?'a free':'one')+' respin. Result stands.');
     return;
   }
+  const trap=CourseView.danger(g,r);
+  if(trap&&!g.fetchDemo){
+    const tip=r.loss?'Last shot! Keeping this could end the round.':escapeTip(trap);
+    cue('Miss into '+(trap==='water'?'water':'sand')+'!',tip,act('keep','Keep','gold')+(can?act('again',g.free?'Respin (free)':'Respin'):''));
+    put('details','<b>'+(can?'Respin to try again.':'No respins left.')+'</b><br>'+(g.fetched?'Marx already used his Fetch.':'Marx has a '+fetchOdds+' chance to save it.'));
+    if(!can)$('keys').textContent='Space   Keep';
+    return
+  }
   if(r.miss&&!g.fetched){
     const demo=g.fetchDemo;
     cue(demo?'Last shot. No respins!':r.loss?'Last shot!':r.croc?'Spit-back!':'Miss!',
@@ -1011,9 +1132,10 @@ function landed(){
   }
   const name=r.loss?'Keep ends the run.':r.pin?'Pinpoint!':r.miss?(r.croc?'Spit-back!':'Miss!'):r.win?(r.ace?'Hole in one!':'In the cup!'):r.kind+'  +'+r.steps+(r.steps===1?' step':' steps');
   cue(name,r.loss&&can?'Last shot. A respin replaces the result.':r.loss?'Last shot. The ball falls short.':explain(r),act('keep','Keep','gold')+act('again',g.free?'Respin (free)':'Respin', '', !can));
-  put('details',can?'A respin replaces this result.<br><b>Same swing, one more spin.</b>':'<b>No respins left.</b><br>Keep the result to play on.');
+  put('details',crocRisk(r)?'<b>'+crocOdds+' chance the croc snaps!</b><br>A snatch sends the ball back to the tee.':can?'A respin replaces this result.<br><b>Same swing, one more spin.</b>':'<b>No respins left.</b><br>Keep the result to play on.');
 }
 function explain(r){
+  if(snatched(r))return 'The croc caught your shot and spat it back!';
   if(r.miss)return r.pressed?'Press lost both steps.':r.croc?'The croc spits it back. No progress.':'No progress. Costs one shot.';
   const rewards=[];
   if(r.pressed)rewards.push('Press +1');
@@ -1096,6 +1218,8 @@ const SFX=(()=>{
         if(big)puff(24,310,1480,320,.51,22);break;
       }
       case 'bounce':fx(0,107,329,78,.38);puff(0,81,672,244,.53);break;
+      case 'water':puff(0,380,485,3400,.68,22);pop(16,570,108,.48,190);puff(78,410,2810,670,.43);pop(220,313,760,.16,98);break;
+      case 'sand':puff(0,142,414,142,.9);puff(11,320,3550,930,.57,24);puff(103,210,4180,1710,.29);break;
       case 'roll':for(let j=0;j<7;j++)puff(j*33+j*j*4,68,550-j*39,164,.36-j*.035);break;
       case 'cup':puff(0,143,1372,514,.66);pop(0,1077,297,.42,126);pop(82,679,163,.41,144);fx(151,178,299,151,.32);break;
       case 'score':fx(0,73,874,1228,.16);break;
@@ -1419,6 +1543,196 @@ const Ride=(()=>{
  return {paint}
 })();
 
+// All coordinates use the same course plane as Terrain. Strokes are ordered,
+// so repainted ground can occupy an earlier cut. Old holes need neither field.
+const Sculpt=(()=>{
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),q=x=>Math.round(x*10000)/10000;
+ function clean(h){
+   const out={},ok=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
+   const fail=()=>{throw Error('Invalid terrain data')};
+   if(h.route!=null){
+     if(!Array.isArray(h.route)||![4,6,8].includes(h.route.length))fail();
+     let last=0;
+     out.route=h.route.map(p=>{
+        if(!ok(p?.x,-42,42)||!ok(p?.z,last+.014,.986))fail();last=p.z;
+        return {x:p.x,z:p.z}
+     })
+   }
+   if(h.marks!=null){
+     let total=0;
+     if(!Array.isArray(h.marks)||h.marks.length>512)fail();
+     out.marks=h.marks.map(m=>{
+       if(!['sand','water','grass','fairway'].includes(m?.kind)||!ok(m.r,1,28)||!Array.isArray(m.points)||!m.points.length||m.points.length%2||typeof m.cut!=='boolean')fail();
+       total+=m.points.length/2;if(total>8192)fail();
+       for(let i=0;i<m.points.length;i+=2)if(!ok(m.points[i],-46,46)||!ok(m.points[i+1],0,1))fail();
+       return {kind:m.kind,r:m.r,cut:m.cut,points:m.points.slice()}
+     })
+   }
+   return out
+ }
+ const base=(h,v)=>{
+   const k=v*12,i=Math.min(11,k|0);
+   return h.path?h.path[i]+(k-i)*(h.path[i+1]-h.path[i]):clamp(h.tee+(h.pin-h.tee)*v+Math.sin(v*Math.PI)*h.bend,-38,38)
+ };
+ function chain(h,len){
+   const n=len/36;
+   let mid=h.route||Array.from({length:n-1},(_,i)=>({z:(i+1)/n,x:base(h,(i+1)/n)}));
+   let list=[{x:h.tee,z:0},...mid,{x:h.pin,z:1}];
+   if(mid.length!==n-1){
+     const at=i=>{const a=i*(list.length-1)/n,l=Math.floor(a),t=a-l;
+       return {x:q(list[l].x*(1-t)+list[l+1].x*t),z:q(list[l].z*(1-t)+list[l+1].z*t)}};
+     list=[list[0],...Array.from({length:n-1},(_,i)=>at(i+1)),list.at(-1)]
+   }
+   return list
+ }
+ function route(h,len,baseAxis){
+   if(!h?.route)return {axis:baseAxis,zAt:i=>clamp(i*36,0,len)};
+   const pts=chain(h,len);
+   const zAt=i=>pts[clamp(i,0,pts.length-1)].z*len;
+   function axis(z){
+     const u=clamp(z/len,0,1);
+     let i=1;while(i<pts.length-1&&pts[i].z<u)i++;
+     let a=pts[i-1],b=pts[i];
+     return a.x+(b.x-a.x)*(u-a.z)/(b.z-a.z)
+   }
+   return {axis,zAt}
+ }
+ function nearest(h,len,pt,strict){
+   let d=Infinity,which=-1;
+   const points=chain(h,len);
+   for(let i=0;i<points.length;i++){
+     let p=points[i],a=(pt.z-p.z)*630,b=(pt.x-p.x)*208/120;
+     const dist=strict?Math.hypot(a,b):Math.abs(a)+.15*Math.abs(b);
+     if(dist<d){d=dist;which=i}
+   }
+   return strict&&d>14?-1:which
+ }
+ function drag(h,s,p){
+   const pts=chain(s.before.state.holes[s.before.at],s.len),i=s.handle;
+   if(i===0||i===pts.length-1){
+     const k=i?'pin':'tee';
+     h[k]=clamp(p.x,-20,20);if(h.path)h.path[i?12:0]=h[k];return
+   }
+   const gap=6/s.len;
+   pts[i]={x:q(clamp(p.x,-42,42)),z:q(clamp(p.z,pts[i-1].z+gap,pts[i+1].z-gap))};
+   h.route=pts.slice(1,-1)
+ }
+ function append(h,s,p){
+   const {surface:kind,r}=s;
+   if(!kind)return;
+   if(!s.mark){
+     if(!s.cut&&kind!=='fairway'&&!h.marks?.some(m=>m.kind===kind&&m.cut))return;
+     const list=h.marks||[];
+     s.used=list.reduce((n,m)=>n+m.points.length/2,0);
+     if(list.length>=512||s.used>=8192){s.capped=true;return}
+     s.mark={kind,r,cut:s.cut,points:[]};(h.marks??=[]).push(s.mark)
+   }
+   let a=s.mark.points;
+   if(a.length&&Math.hypot(a.at(-2)-p.x,(a.at(-1)-p.z)*s.len)<.25)return;
+   if(s.used>=8192){s.capped=true;return}
+   s.used++;a.push(q(p.x),q(p.z))
+ }
+ // Signed capsule distance for cutting a single surface. Reuse it in the editor,
+ // minimap, library preview, and the full-resolution flyover. Positive adds ground.
+ function field(h,len,kind){
+   const ops=h?.marks?.filter(m=>m.kind===kind);
+   if(!ops?.length)return null;
+   const res=kind==='fairway'?3:2,w=160*res,height=(len+64)*res,grid=new Float32Array(w*height);
+   for(let m of ops){
+     const pts=m.points,sign=m.cut?-1:1;
+     function segment(x0,z0,x1,z1){
+       const dx=x1-x0,dz=z1-z0,d=dx*dx+dz*dz;
+       const l=Math.max(0,Math.floor((Math.min(x0,x1)-m.r+80)*res)),r=Math.min(w-1,Math.ceil((Math.max(x0,x1)+m.r+80)*res));
+       const t=Math.max(0,Math.floor((Math.min(z0,z1)-m.r+32)*res)),b=Math.min(height-1,Math.ceil((Math.max(z0,z1)+m.r+32)*res));
+       for(let y=t;y<=b;y++){
+         let v=y/res-32-z0;
+         for(let x=l;x<=r;x++){
+           let u=x/res-80-x0,f=d?clamp((u*dx+v*dz)/d,0,1):0;
+           const px=u-f*dx,py=v-f*dz,depth=m.r-Math.sqrt(px*px+py*py);
+           if(depth<=0)continue;
+           const i=x+y*w;
+           if(grid[i]*sign<depth)grid[i]=depth*sign
+         }
+       }
+     }
+     for(let i=0;i<pts.length;i+=2){
+       const j=Math.max(i-2,0);
+       segment(pts[j],pts[j+1]*len,pts[i],pts[i+1]*len)
+     }
+   }
+   return (x,z)=>{const i=Math.round((x+80)*res),j=Math.round((z+32)*res);return i<0||i>=w||j<0||j>=height?0:grid[i+j*w]}
+ }
+ // Trace the boundary of the finished cut. A stroke entirely inside the lawn
+ // cannot leave an internal seam. Erased islands wind opposite the outside.
+ function fairway(len,axis,width,ground,extend){
+   const shape=new Path2D();
+   if(!ground){
+     for(let z=-8;z<len+3;z++)shape.lineTo(axis(z)-width(z),z);
+     for(let z=len+3;z>=-8;z--)shape.lineTo(axis(z)+width(z),z);
+     shape.closePath();return shape
+   }
+   // Marching squares. Even edge IDs are horizontal, odd are vertical.
+   const s=3,w=200*s+1,h=(len+64)*s+1,links=new Map();
+   let prev=new Uint8Array(w),row=new Uint8Array(w);
+   for(let j=1;j<h;j++){
+     const z=j/s-32,center=axis(z),half=width(z),strip=z>=-8&&z<=len+3;
+     let lo=w,hi=-1;
+     for(let i=1;i<w;i++){
+       const x=i/s-100,edit=ground(x,z);
+       row[i]=edit?+(edit>0):+(strip&&Math.abs(x-center)<=half);
+       if(row[i]){if(i<lo)lo=i;hi=i}
+       const mask=prev[i-1]|(prev[i]<<1)|(row[i]<<2)|(row[i-1]<<3);
+       if(!mask||mask===15)continue;
+       const t=((j-1)*w+i-1)*2,l=t+1,r=t+3,b=t+2*w;
+       switch(mask){
+         case 1:links.set(t,l);break;
+         case 2:links.set(r,t);break;
+         case 3:links.set(r,l);break;
+         case 4:links.set(b,r);break;
+         case 5:links.set(t,l);links.set(b,r);break;
+         case 6:links.set(b,t);break;
+         case 7:links.set(b,l);break;
+         case 8:links.set(l,b);break;
+         case 9:links.set(t,b);break;
+         case 10:links.set(l,b);links.set(r,t);break;
+         case 11:links.set(r,b);break;
+         case 12:links.set(l,r);break;
+         case 13:links.set(t,r);break;
+         case 14:links.set(l,t);break;
+       }
+     }
+     if(hi>=0)extend((hi+lo)/(2*s)-100,z/len,(hi-lo)/(2*s)+9);
+     const temp=prev;prev=row;row=temp
+   }
+   // Smooth the sampled outline on a sub-brush scale. Every closed component
+   // is stroked together, including holes and detached pieces.
+   for(const start of links.keys()){
+     const loop=[];let id=start;
+     do{
+       if(!links.has(id))throw Error('Open fairway boundary');
+       const i=id>>1,vertical=id&1;
+       loop.push([(i%w+.5*(1-vertical))/s-100,((i/w|0)+.5*vertical)/s-32]);
+       const next=links.get(id);links.delete(id);id=next
+     }while(id!==start);
+     const n=loop.length;
+     if(n<4)continue;
+     const nodes=loop.map(([x,y],i)=>{
+       const a=loop[(i+n-1)%n],b=loop[(i+1)%n];
+       return [(a[0]+2*x+b[0])/4,(a[1]+2*y+b[1])/4]
+     });
+     const first=nodes[0],last=nodes[n-1];
+     shape.moveTo((first[0]+last[0])/2,(first[1]+last[1])/2);
+     nodes.forEach(([x,y],i)=>{
+       const b=nodes[(i+1)%n];
+       shape.quadraticCurveTo(x,y,(x+b[0])/2,(y+b[1])/2)
+     });
+     shape.closePath()
+   }
+   return shape
+ }
+ return {clean,chain,route,nearest,drag,append,field,fairway}
+})();
+
 // Editable courses keep their compact list of {kind,x,z,r} samples. All consumers
 // derive connected components in world units, including old and AI-generated courses.
 const Terrain=(()=>{
@@ -1449,10 +1763,10 @@ const Terrain=(()=>{
  }
  // A tapered capsule joins neighbouring samples. Take the maximum interior
  // distance first, so bank, foam, depth and texture are painted only once.
- function material(p,items,len,kind,quick){
+ function material(p,items,len,kind,quick,hole){
   const nodes=items.filter(f=>f.kind===kind).map(f=>({...f,z:f.z*len}));
   if(!nodes.length)return null;
-  const res=quick?1.25:3;
+  const cut=Sculpt.field(hole,len,kind);const res=quick?1.25:3;
   const x0=Math.floor(Math.min(...nodes.map(f=>f.x-f.r))-4),z0=Math.floor(Math.min(...nodes.map(f=>f.z-f.r))-4);
   const w=Math.ceil(res*(Math.max(...nodes.map(f=>f.x+f.r))+4-x0)),h=Math.ceil(res*(Math.max(...nodes.map(f=>f.z+f.r))+4-z0));
   let field=new Float32Array(w*h).fill(-4);
@@ -1490,7 +1804,9 @@ const Terrain=(()=>{
    if(field[i]<-2.6)continue;
    const u=x0+(x+.5)/res,v=z0+(y+.5)/res;
    const wav=.36*Math.sin(.55*u+.44*v)+.22*Math.cos(.73*v-.3*u)+.13*Math.sin(1.24*u-.92*v);
-   const d=.40*field[i]+.15*(field[i-k]+field[i+k]+field[i-j]+field[i+j])+wav;
+   let d=.40*field[i]+.15*(field[i-k]+field[i+k]+field[i-j]+field[i+j])+wav;
+   const shave=cut?.(u,v)||0;
+   if(shave<0){d=Math.min(d,-.28+shave*1.7)}
    if(d< -1.32)continue;
    let tone=d<-.88?0:d<-.26?1:d<.08?2:d<.64?3:d<1.48?4:d<3.35?5:6;
    const rand=(Math.imul(x,7117)^Math.imul(y,1697)^Math.imul(x*y,131))&255;
@@ -1499,12 +1815,13 @@ const Terrain=(()=>{
    data[t]=(col>>16)+light;data[t+1]=(col>>8&255)+light;data[t+2]=(col&255)+light;data[t+3]=255
   }
   ctx.putImageData(img,0,0);p.drawImage(canvas,x0,z0,w/res,h/res);
-  return (x,z,pad=0)=>{const xx=Math.floor((x-x0)*res),zz=Math.floor((z-z0)*res);return xx>=0&&xx<w&&zz>=0&&zz<h&&field[zz*w+xx]>-pad}
+  return (x,z,pad=0)=>{const xx=Math.floor((x-x0)*res),zz=Math.floor((z-z0)*res);if(cut&&cut(x,z)<-pad)return false;return xx>=0&&xx<w&&zz>=0&&zz<h&&field[zz*w+xx]>-pad}
  }
- function draw(ctx,features,len,quick){
-  material(ctx,features,len,'grass',quick);
-  const sand=material(ctx,features,len,'sand',quick),water=material(ctx,features,len,'water',quick);
-  return {wet:(x,z,pad)=>water?.(x,z,pad),covered:(x,z)=>water?.(x,z)||sand?.(x,z)}
+ function draw(ctx,features,len,quick,hole,drawRim){
+  const grass=material(ctx,features,len,'grass',quick,hole);
+  drawRim?.();
+  const sand=material(ctx,features,len,'sand',quick,hole),water=material(ctx,features,len,'water',quick,hole);
+  return {pick:(x,z,pad=0)=>water?.(x,z,pad)?'water':sand?.(x,z,pad)?'sand':grass?.(x,z,pad)?'grass':null,wet:(x,z,pad)=>water?.(x,z,pad),covered:(x,z)=>water?.(x,z)||sand?.(x,z)}
  }
  function layout(key,par){
   // Templates deliberately fit the existing editable hole format.
@@ -2322,11 +2639,14 @@ const Aim=(()=>{
    if(id===stamp)return;stamp=id;
    guide(CourseView.aim(g,shot),shot);
    if(ready){
+     const trap=g[lieType];
      slider.value=a;$('loftVal').textContent=a+'°';
      $('aimRead').textContent=(boss(g)?'Croc':runner(g)?'Low':soft(g)?'Lob':'Drive')+' · '+shot.steps+(shot.steps===1?' step':' steps');
-     $('cue').querySelector('h3').textContent='Drag up or down to aim';
-     $('cue').querySelector('p').textContent=boss(g)?'Chip for a respin. Drive for four.':runner(g)?'Long roll. A narrow Drive band gives 3 steps.':soft(g)?'Soft landing. Even a Miss moves one step.':g.left===2?'A Drive or Pinpoint Chip can finish it.':'Lower for distance. Lob for safety.';
+     $('cue').querySelector('h3').textContent=trap?dangerName(trap)+' recovery':'Drag up or down to aim';
+     $('cue').querySelector('p').textContent=trap?escapeTip(trap):boss(g)?'Chip for a respin. Drive for four.':runner(g)?'Long roll. A narrow Drive band gives 3 steps.':soft(g)?'Soft landing. Even a Miss moves one step.':g.left===2?'A Drive or Pinpoint Chip can finish it.':'Lower for distance. Lob for safety.';
      put('details','<b>Preview · Straight Drive'+(shot.boost?' + club bonus':'')+'</b><br>Gold lands. Mint rolls to a stop.');
+     if(trap)put('details','<b>Chip or lob at 60°+ to escape.</b><br>Even a Miss moves one step.');
+     else if(boss(g))put('details','<b>'+crocOdds+' snatch risk on clean hits</b><br>Chips and Aces get past the croc.');
    }else if(offer){
      put('wheelTitle',a+'° · '+shot.power+' · '+level+'%');
    }
@@ -2379,6 +2699,7 @@ function line(p,pts,color,weight=1){
  p.lineWidth=weight;p.strokeStyle=color;p.stroke();
 }
 function island(hole,distance,custom=null,quick=false){
+ const fromEditor=!!custom;
  if(!custom&&hole!==1)custom=Tour.layout(hole);
  const scene=Tour.at(hole,custom).index,colors=Tour.paint(hole,custom);
  const len=STEP*distance,seed=seedFor(hole),ww=HALF*2*SCALE,hh=(len+Z0+66)*SCALE;
@@ -2387,35 +2708,57 @@ function island(hole,distance,custom=null,quick=false){
  const dir=hole%3===0?-1:1, bend=hole===9?20:11+seed()*11;
  const axis=z=>{let v=clamp(z/len);if(custom){let a=custom.path,u=v*12,i=Math.min(11,Math.floor(u));return a?mix(a[i],a[i+1],u-i):clamp(mix(custom.tee,custom.pin,v)+sin(pi*v)*custom.bend,-38,38)}const shape=[6,-9,13,-10,7,-6,-12,11,6,9,-13,14,6,-10,-7,12,8,-7][scene];
    return dir*(bend*sin(pi*v)+shape*sin(2*pi*v)+(hole===1||hole===9?0:(hole%5-2)*2.4*sin(3*pi*v)))+(hole===9?24*sin(pi*clamp(z/149)):0)};
+ const route=Sculpt.route(custom,len,axis),mow=Sculpt.field(custom,len,'fairway');
+ // Extend only the part of the shore required by new ground or a moved landing.
+ const left=new Float32Array(len+101).fill(114),right=new Float32Array(len+101).fill(-114);
+ const expand=(x,z,r)=>{
+   const k=Math.round(z*len)+50;
+   left[k]=Math.min(left[k],x-r-5);right[k]=Math.max(right[k],x+r+5)
+ };
  const wid=z=>(custom?.width??[16,15,13,14,17,18,14,15,16,13,15,16,17,15,17,14,18,13][scene])+3.6*sin(z*.07+hole)+2*cos(z*.11)+5*clamp(1-Math.abs(len-z)/32);
- const coast=z=>axis(z)-(custom?Math.max(41,custom.width+16):34)-sin(z*.075+hole)*5-cos(z*.12)*3;
- const sprites=[],hazards=[];
+ const fair=Sculpt.fairway(len,axis,wid,mow,expand);
+ if(fromEditor){
+   for(let f of custom.features)expand(f.x,f.z,f.r);
+   for(let f of custom.route||[])expand(f.x,f.z,6);
+   for(let sign of [-1,1])for(let j=1;j<left.length;j++){
+     let k=sign===1?j:left.length-1-j;
+     left[k]=Math.min(left[k],left[k-sign]+.98);right[k]=Math.max(right[k],right[k-sign]-.98)
+   }
+ }
+
+ const coast=z=>Math.min(left[Math.round(z)+50]??114,axis(z)-(custom?Math.max(41,custom.width+16):34)-sin(z*.075+hole)*5-cos(z*.12)*3);
+ const sprites=[],hazards=[],pads=[];
  const shore=new Path2D();for(let z=-50;z<=len+48;z+=1){
    const x=coast(z)+Math.max(-z-12,z-len-18,0)**2*.022;
    z===-50?shore.moveTo(x,z):shore.lineTo(x,z);
  }
- for(let z=len+48;z>=-50;z-=2)shore.lineTo(axis(z)+62+6*cos(z*.058)-Math.max(-z-12,z-len-18,0)**2*.024,z);
+ for(let z=len+48;z>=-50;z-=2)shore.lineTo(Math.max(right[z+50],axis(z)+62+6*cos(z*.058))-Math.max(-z-12,z-len-18,0)**2*.024,z);
  shore.closePath();p.lineJoin='round';
  for(let [col,l] of [[colors.sea,11],[colors.sea+'88',6],[colors.sand,4],['#947761',2]]){
    p.strokeStyle=col;p.lineWidth=l;p.stroke(shore)
  }
  p.save();p.clip(shore);p.fillStyle=colors.rough;p.fillRect(-HALF,-Z0,2*HALF,len+124);
  for(let i=0;i<210;i++){const x=seed()*170-80,z=seed()*(len+88)-41;oval(p,x,z,7+seed()*21,8+seed()*24,[colors.fringe,'#19294c',colors.stripe,colors.rough][i%4]+'41')}
- const fair=new Path2D();
- for(let z=-8;z<len+3;z++)fair.lineTo(axis(z)-wid(z),z);
- for(let z=len+3;z>=-8;z--)fair.lineTo(axis(z)+wid(z),z);
- fair.closePath();
- for(const [color,thick] of [['#4a903d',14],[colors.fringe,8],['#477c2e',1.1]]){
-  p.lineWidth=thick;p.strokeStyle=color;p.stroke(fair)
+ // One world-space stripe pattern and one three-band edge for the whole lawn.
+ // Turf can cover either surface, but only sand and ponds overpaint the edge.
+ function rim(){
+   p.save();
+   const outside=new Path2D(fair);
+   outside.rect(-HALF,-Z0,2*HALF,len+128);p.clip(outside,'evenodd');
+   for(const [color,thick] of [['#4a903d',14],[colors.fringe,8],['#477c2e',1.1]]){
+     p.lineWidth=thick;p.strokeStyle=color;p.stroke(fair)
+   }
+   p.restore()
  }
- p.save();p.clip(fair);p.fillStyle=colors.grass;p.fillRect(-82,-10,164,len+32);
+ p.save();p.clip(fair);p.fillStyle=colors.grass;p.fillRect(-HALF,-Z0,2*HALF,len+128);
  const slant=(hole%2===0?1:-1)*(.17+seed()*.2);
  p.rotate(slant);
  for(let z=-90;z<len+85;z+=13.2){
   p.fillStyle=colors.stripe;p.fillRect(-215,z,430,6.6);p.fillStyle='#d3e96660';p.fillRect(-215,z,430,.16);
  }
- for(let x=-186;x<200;x+=17){p.fillStyle='#5088341b';p.fillRect(x,-60,8.5,len+145)}
+ for(let x=-203;x<260;x+=17){p.fillStyle='#5088341b';p.fillRect(x,-120,8.5,len+235)}
  p.restore();
+ if(!custom)rim();
  function hazard(x,z,w,r,water=false){
   hazards.push({x,z,w,r,water});if(custom){for(let i=0;i<190*(water?3:2);i++)seed();return}p.save();p.translate(x,z);p.rotate(.3*sin(z));p.scale(w,r);const a=new Path2D();
   for(let j=0;j<60;j++){let t=j*TAU/60,b=1+.126*sin(3*t+z)+.061*cos(5*t);a.lineTo(cos(t)*b,sin(t)*b)}a.closePath();
@@ -2439,11 +2782,12 @@ function island(hole,distance,custom=null,quick=false){
  if(custom){
    const patches=hazards.map(({x,z,w,r,water})=>({x,z:z/len,r:Math.sqrt(w*r),kind:water?'water':'sand'}));
    if(hole===9){const croc=patches.at(-1);croc.r=11;for(const offset of [-11,11])patches.push({...croc,x:croc.x+offset})}
-   paint=Terrain.draw(p,patches.concat(custom.features),len,quick);
-   // Protected stepping stones remain playable on a painted lake.
+   paint=Terrain.draw(p,patches.concat(custom.features),len,quick,custom,rim);
+   // A clean shot can land on a stepping stone. Misses can fall beside it.
    for(let j=1;j<distance;j++){
-     const z=j*STEP,x=axis(z);
+     const z=route.zAt(j),x=route.axis(z);
      if(paint.wet(x,z,2.5)||paint.covered(x,z)){
+       pads.push({x,z});
        oval(p,x,z,6.1,7.4,'#165966');oval(p,x,z,5.7,7,'#ffe3a2');
        oval(p,x,z,5.2,6.5,'#59913d');oval(p,x,z,4.7,5.8,'#acd74a')
      }
@@ -2454,12 +2798,53 @@ function island(hole,distance,custom=null,quick=false){
  p.save();p.beginPath();p.ellipse(flag.x,len,14,17,-.32,0,TAU);p.clip();p.rotate(.24);
  for(let x=-120;x<len+80;x+=6){p.fillStyle='#d8f38255';p.fillRect(x,-50,3,len+100)}p.restore();
  p.fillStyle='#80b843';p.fillRect(axis(0)-7,-5,14,10);p.fillStyle='#a6d452';p.fillRect(axis(0)-6.7,-4.7,13.4,9.4);
+ // Keep generated vegetation and its shadows away from both bands. Use the
+ // edited shoreline for the clearance check without shifting saved anchors.
+ const clearance=fromEditor?off(2*HALF,len+128).getContext('2d'):null;
+ let buffer;
+ if(clearance){
+   clearance.translate(HALF,Z0);clearance.lineJoin='round';
+   clearance.lineWidth=22;clearance.stroke(fair);
+   clearance.fillStyle='#ff0000';clearance.fill(fair);
+   clearance.lineWidth=4;clearance.stroke(fair);
+   buffer=clearance.getImageData(0,0,2*HALF,len+128).data
+ }
+ const overlap=(x,z,placed)=>{
+   if(!buffer)return false;
+   const i=(round(x+HALF)+round(z+Z0)*2*HALF)*4;
+   return buffer[i+3]>50&&(!placed||buffer[i]<180)
+ };
  const add=(kind,x,z,w,flip=false,placed=false)=>{
     if(!placed&&paint?.covered(x,z))return;
+    if(placed&&overlap(x,z,true)){
+      // Keep user plants on the same side where possible, with their anchors
+      // unchanged for Move and Erase. Do not lose them when a border moves.
+      const side=x<axis(z)?-1:1;
+      search:for(let step=1;step<=13;step++)for(const dir of [side,-side]){
+        const u=x+dir*step;
+        if(!overlap(u,z,true)&&!paint?.covered(u,z)){x=u;break search}
+      }
+    }else if(!placed&&overlap(x,z,false)){
+      const side=x<axis(z)?-1:1;
+      const edge=side<0?coast(z):Math.max(right[round(z)+50]??-114,axis(z)+62+6*cos(z*.058));
+      let step=0;
+      while(overlap(x,z,false)&&step++<72)x+=side;
+      x+=side*(1.5+1.45*sin(z*.8+w));
+      if(side*(edge-x)<1||overlap(x,z,false)||paint?.covered(x,z))return
+    }
     sprites.push({kind,x,z,w,flip});
     const n=kind==='palm'?1:.45;
-    oval(p,x+w*.21,z+.5,w*.53,w*.12*n,'#082a3640',.25);oval(p,x,z,w*.32,w*.069,'#0d423065');
-    if(kind==='palm')line(p,[[x,z],[x+w*.65,z+2]],'#1f463951',.6);
+    let size=w;
+    // Shorten a cast shadow when the tree is close to a freshly cut edge.
+    if(buffer)for(let d=1;d<=w;d++){
+      if(overlap(x+.8*d,z+d*.18,placed)||overlap(x-.34*d,z-d*.08,placed)){
+        size=d-1;break
+      }
+    }
+    if(size>0){
+      oval(p,x+size*.21,z+.5,size*.53,size*.12*n,'#082a3640',.25);oval(p,x,z,size*.32,size*.069,'#0d423065');
+      if(kind==='palm')line(p,[[x,z],[x+size*.65,z+2]],'#1f463951',.6);
+    }
  };
  for(let i=0;i<2;i++)for(let z=-29;z<len+38;z+=3+seed()*4){
    const side=i?1:-1,ax=axis(z),border=i?ax+wid(z)+10+seed()*5:coast(z)+2;
@@ -2478,7 +2863,7 @@ function island(hole,distance,custom=null,quick=false){
     }
  }
  }
- if(quick)return {id:hole,scene,colors,len,axis,flag,sprites,custom,land};
+ if(quick)return {id:hole,scene,colors,len,baseAxis:axis,...route,mow,paint,flag,sprites,custom,land};
  // A reproducible grass texture and two minification levels keep distant mowing lines stable.
  const data=p.getImageData(0,0,ww,hh),raw=data.data;
  for(let j=0;j<raw.length;j+=4){if(raw[j+3]<128)continue;
@@ -2498,30 +2883,63 @@ function island(hole,distance,custom=null,quick=false){
    let x=mx(s.x),y=my(s.z);oval(t,x+1,y+1,5,4,'#134e42');oval(t,x-1,y-1,4,3,'#2c7744')
  }
  for(let j=0;j<=distance;j++){
-  const x=mx(axis(j*STEP)),y=my(j*STEP);oval(t,x,y,3.3,3.3,'#0537388a');oval(t,x,y,2.45,2.45,'#f6ffd89e')
+  const z=route.zAt(j),x=mx(route.axis(z)),y=my(z);oval(t,x,y,3.3,3.3,'#0537388a');oval(t,x,y,2.45,2.45,'#f6ffd89e')
  }
  const fx=mx(flag.x),fy=my(len);
  oval(t,fx,fy,5,3,'#153032');line(t,[[fx,fy],[fx,fy-22]],'#132344',4.7);line(t,[[fx,fy],[fx,fy-22]],'#ffffff',2);
  t.beginPath();t.moveTo(fx+1,fy-24);t.lineTo(fx+20,fy-17);t.lineTo(fx+1,fy-11);t.fillStyle='#ff4a41';t.strokeStyle='#592036';t.lineWidth=2;t.stroke();t.fill();
- return {id:hole,scene,colors,len,axis,flag,sprites,levels,mx,my,mini,hazards,custom,land}
+ // Query the same painted masks, cuts and landing pads seen in the flyover.
+ // The Puerto Vallarta opener has hand-shaped bunkers instead of brush data.
+ function surfaceAt(x,z){
+   if(z<6||z>=len||Math.hypot((x-flag.x)/19,(z-len)/23)<1)return null;
+   if(pads.some(q=>Math.hypot((x-q.x)/6.2,(z-q.z)/7.5)<1))return null;
+   if(paint){const k=paint.pick(x,z);return k==='water'||k==='sand'?k:null}
+   for(const a of hazards){
+     const dx=x-a.x,dz=z-a.z,angle=.3*sin(a.z);
+     const u=(dx*cos(angle)+dz*sin(angle))/a.w,v=(dz*cos(angle)-dx*sin(angle))/a.r;
+     const t=Math.atan2(v,u);
+     if(Math.hypot(u,v)<.94*(1+.126*sin(3*t+a.z)+.061*cos(5*t)))return a.water?'water':'sand'
+   }
+   return null
+ }
+ return {id:hole,scene,colors,len,baseAxis:axis,...route,mow,paint,flag,sprites,levels,mx,my,mini,hazards,custom,land,surfaceAt}
 }
-function pointAt(g){const z=(g.distance-g.left)*STEP;return {x:course.axis(z),z}}
+function pointAt(g){const z=course.zAt(g.distance-g.left);return {x:course.axis(z),z}}
+// The Miss slice is the risk roll. Look for a reachable trap in this section
+// of the hole, not one already flown over or on a different leg. No RNG here:
+// the offer, actual swing and restored shot must use the same coordinates.
+function missEnd(g,origin,logical){
+ const sign=origin.x>logical.x+4?-1:1,idx=g.distance-g.left;
+ const reach=Math.min(42,course.zAt(idx+1)-logical.z);
+ let best=Infinity,point=null;
+ for(let j=1;j<reach-1;j++){
+   const z=logical.z+j,axis=course.axis(z);
+   for(let i=-26;i<=26;i++){
+     const x=axis+i,cost=(Math.abs(i)-14)**2+(j-reach*.55)**2+(sign*i<0?64:0);
+     if(cost>=best||Math.hypot(x-origin.x,z-origin.z)<6)continue;
+     const kind=course.surfaceAt(x,z);
+     if(!kind||![[2,0],[-2,0],[0,-2],[0,2]].every(([a,b])=>course.surfaceAt(x+a,z+b)===kind))continue;
+     best=cost;point={x,z}
+   }
+ }
+ return point||{x:logical.x+sign*15,z:logical.z+2.5}
+}
 function plan(g,shot,start,outbound=false){
  const origin=start||pointAt(g),logical=pointAt(g);
  // A Spit-back has two distinct arcs, with the existing crocodile scene between them.
  const pond=shot.croc&&shot.miss?{x:course.custom?course.axis(54)-6:-6,z:54}:null;
- const end=outbound?pond:{...logical};
- if(shot.miss&&!shot.croc){end.x+=origin.x>logical.x+9?-13:15;end.z+=2.5}
+ const end=outbound?pond:shot.miss&&!shot.croc?missEnd(g,origin,logical):{...logical};
+ const trouble=shot.miss&&!shot.croc?course.surfaceAt(end.x,end.z):null;
  const from=pond&&!outbound?pond:origin;
  const dx=end.x-from.x,dz=end.z-from.z,d=Math.hypot(dx,dz),vx=dx/d,vz=dz/d;
  const loft=angleOf(shot),slope=(loft-45)/30;
- const roll=outbound?0:Math.min(d*.42,(shot.power==='Chip'?5.6:shot.kind==='Bounce'?12.7:9.4)*(1-slope*.80));
+ const roll=outbound||trouble==='water'?0:trouble==='sand'?Math.min(1.2,d*.12):Math.min(d*.42,(shot.power==='Chip'?5.6:shot.kind==='Bounce'?12.7:9.4)*(1-slope*.80));
  const air=d-roll,amp=shot.power==='Chip'?1.8:shot.miss?1.35:Math.min(6.8,air*.047);
  const bend=sin(shot.steps+g.hole*1.77)*amp;
  const flight=(shot.power==='Chip'?890:shot.miss?820:Math.min(2020,1080+air*4.9))*(1+.28*slope);
  const ground=(shot.power==='Chip'?1040:shot.miss?940:1250)*(1-.35*slope);
  const peak=Math.min(air*.235*Math.tan(loft*pi/180),32)*(shot.power==='Chip'?.8:1);
- const jump=(1-slope*.6)*(shot.kind==='Bounce'?1.32:shot.power==='Chip'?.34:shot.miss?.38:.72);
+ const jump=trouble?0:(1-slope*.6)*(shot.kind==='Bounce'?1.32:shot.power==='Chip'?.34:shot.miss?.38:.72);
  const cut=outbound?Infinity:flight*(1-Math.min(.105,3.65/air)),stop=flight+ground;
  function pos(ms){
   let p=clamp(ms/flight),v=clamp((ms-flight)/ground),s=p<1?air*p*(1.13-.13*p):air+roll*v*(2-v);
@@ -2531,7 +2949,7 @@ function plan(g,shot,start,outbound=false){
  }
  const mark=Swing.aim()?.project(end.x,end.z);
  const goal=mark&&mark.d>3&&mark.x>310&&mark.x<533?{x:mark.x*720/W,y:mark.y*405/H}:null;
- return {shot,origin,from,end,vx,vz,d,roll,air,cut,flight,ground,peak,stop,pos,down:pos(flight),logical,goal}
+ return {shot,origin,from,end,vx,vz,d,roll,air,cut,flight,ground,peak,stop,pos,down:pos(flight),logical,goal,trouble}
 }
 function mapDraw(route,ms,lie){
  const c=course;if(!c)return;
@@ -2699,6 +3117,7 @@ const World=(()=>{
    }pen.globalAlpha=1
  }
  function impact(v,r,t){
+    if(r.trouble)return;
     const u=(t-r.flight)/490;if(u<0||u>1||reduced.matches)return;
     const k=v.project(r.down.x,r.down.z);
     pen.globalAlpha=1-u;
@@ -2806,12 +3225,21 @@ function ball(v,r,t,b){
    for(let i=1;i<pts.length;i++){let u=i/pts.length;pen.globalAlpha=u*.84;line(pen,[pts[i-1],pts[i]],'#ffb12e',.9+u*5);line(pen,[pts[i-1],pts[i]],'#fffbc0',.55+u*2.1)}pen.globalAlpha=1
  }
  const elapsed=t-r.flight;
- if(elapsed>=0&&elapsed<290){
-   const q=elapsed/290,k=v.project(r.down.x,r.down.z);
+ if(elapsed>=0&&elapsed<(r.trouble?560:290)){
+   const wet=r.trouble==='water',sand=r.trouble==='sand';
+   const q=elapsed/(r.trouble?560:290),k=v.project(r.down.x,r.down.z);
+   if(wet){
+     pen.globalAlpha=1-q;pen.lineWidth=2;
+     for(const radius of [14,30]){
+       pen.beginPath();pen.ellipse(k.x,k.y,radius+56*q,3+q*13,0,0,TAU);
+       pen.strokeStyle='#dfffff';pen.stroke()
+     }
+   }
    pen.globalAlpha=1-q;
-   for(let i=0;i<12;i++){
-    const x=cos(i*13.31)*(20+22*(i%3))*q,y=sin(i)*q*8-4*q*(1-q)*(8+2*i);
-    pen.fillStyle=i%2?'#326c26':'#e6f06d';pen.fillRect(round(k.x+x),round(k.y+y),3,2)
+   for(let i=0;i<(r.trouble?24:12);i++){
+    const x=cos(i*13.31)*(20+22*(i%3))*q,y=sin(i)*q*8-4*q*(1-q)*(8+2*i)*(wet?1.65:1);
+    pen.fillStyle=wet?(i%2?'#57dcff':'white'):sand?(i%2?'#bf8038':'#fff1b3'):i%2?'#326c26':'#e6f06d';
+    pen.fillRect(round(k.x+x),round(k.y+y),3,wet?6:2)
    }
    pen.globalAlpha=1;
  }
@@ -2991,7 +3419,29 @@ const Swing=(()=>{
    oval(p,x-size*.11,y-size*.2,size*.85,size*.78,'#fffef3');
    if(up<.12)for(let j=0;j<5;j++)oval(p,x+cos(j*1.7)*3,y+sin(j*1.7)*3,.67,.65,'#c6c9e2');
  }
- let aimView=null,plate=null,activeCourse=null,lie=null,cacheKey='';
+ let aimView=null,plate=null,activeCourse=null,lie=null,cacheKey='',footing=null;
+ // Give Jon a floating practice mat at the exact water lie, under both feet
+ // and the ball. It is only a prop in the setup view, never a landing pad.
+ function pontoon(p){
+   const strip=(a,b,color)=>{
+     const point=(i,side)=>[side?337+i*4:103-4*i,345+8*i];
+     p.beginPath();for(const [x,y] of [point(a,0),point(a,1),point(b,1),point(b,0)])p.lineTo(x,y);
+     p.closePath();p.fillStyle=color;p.fill()
+   };
+   oval(p,220,391,150,11,'#053b5c8c');
+   strip(0,6.6,'#472639');strip(.1,6.25,'#91502b');
+   for(let i=0;i<5;i++){
+     strip(i+.08,i+.98,i%2?'#dc893b':'#efaa54');strip(i+.08,i+.25,'#ffe09a');
+     for(const x of [111-4*i,329+4*i])oval(p,x,349+i*8,1.9,1.1,'#804330')
+   }
+   strip(5.05,5.8,'#633429');
+   for(let i=0;i<4;i++)line(p,[[83+69*i,389],[83+69*i,396]],'#33253a',3);
+   p.save();p.translate(220,0);p.scale(.87,1);p.translate(-220,0);
+   strip(.44,4.86,'#254332');strip(.62,4.64,'#8cae39');
+   for(let i=0;i<4;i++)strip(i+.64,i+1.08,'#74a535');
+   p.restore();
+   for(let i=0;i<10;i++)oval(p,83+i*29,397+2*sin(i*7),6+i%4,1,'#adfafa')
+ }
  function position(){return activeCourse===course?lie:null}
  // Put the bottom of the ball at the lie by inverting the camera projection.
  // The green, flag, mowing lines, water, sand and palms are the flight camera's own.
@@ -3000,6 +3450,7 @@ const Swing=(()=>{
    const id=[q.x,q.z,sky.naturalWidth,sheet.naturalWidth,$('skyline').naturalWidth,$('palm').naturalWidth,$('garden').naturalWidth].join('/');
    if(id===cacheKey&&activeCourse===course&&plate)return;
    cacheKey=id;lie=q;activeCourse=course;
+   footing=course.surfaceAt?.(q.x,q.z);
    if(!sheet.naturalWidth||!sky.naturalWidth)return;
    aimView=null;plate=off(w,h);const back=plate.getContext('2d');
    if(!course.custom&&course.id===1&&q.z===0&&q.x===0){
@@ -3033,6 +3484,7 @@ const Swing=(()=>{
    if(p===pen)World.ambient(p,World.now(),t>0&&t<200?sin(t*pi/200):0);
    const b=at(s.keys,t),g=poses[b.f];
    p.save();p.scale(w/720,h/405);p.imageSmoothingEnabled=true;
+   if(footing==='water')pontoon(p);
    // The planting foot does not slide as the trail foot rolls up.
    oval(p,206,382,95,7.5,'#112e368f',.04);
    oval(p,228,374,56,5,'#162637ac',.12);
@@ -3074,7 +3526,7 @@ function paint(r,ms){
      $('snap').hidden=$('burst').hidden=!snap;
      $('burst').classList.toggle('scene',snap);
      if(snap){
-       $('burst').style.animationDelay='0s';put('burst','Spit-back!');
+       $('burst').style.animationDelay='0s';put('burst',snatched(r.shot)?'Snatched!':'Spit-back!');
        mapDraw(r.lead,r.lead.flight)
      }
    }
@@ -3087,7 +3539,7 @@ function paint(r,ms){
  if(!fetching||ms<r.stop+700)ball(v,r,t,b);
  if(fetching)fetchRun(v,r,ms-r.stop);
  mapDraw(r,ms);
- const tag=fetching?'Fetch!':t>=r.stop?(r.shot.win?'In the cup':r.shot.miss?'Miss':'At rest'):t>=r.flight+r.ground*.44?'Roll':t>=r.cut?(t<r.flight?'Landing':'Bounce'):'In flight';
+ const tag=fetching?'Fetch!':r.trouble&&t>=r.flight?(r.trouble==='water'?'Splash!':'Bunker!'):t>=r.stop?(r.shot.win?'In the cup':r.shot.miss?'Miss':'At rest'):t>=r.flight+r.ground*.44?'Roll':t>=r.cut?(t<r.flight?'Landing':'Bounce'):'In flight';
  if(surface.dataset.view!==tag){surface.dataset.view=tag;$('viewName').textContent=tag}
  surface.dataset.camera=v.close?'landing':'flight';
 }
@@ -3107,7 +3559,10 @@ function sync(stage,g){
  if(reset){owner=g;track=null;course=island(g.hole,g.distance,g.book?.[g.hole-1])}
  map.hidden=!['ready','meter','spin','offer','shot'].includes(stage);
  if(!map.hidden&&stage!=='shot'){
-  const lie=lieNow(g); Swing.setup(lie);
+   const lie=lieNow(g);
+   if(track?.shot.miss)g[lieType]=course.surfaceAt(lie.x,lie.z);
+   else delete g[lieType];
+   Swing.setup(lie);
   if(track&&!track.shot.fetched)mapDraw(track,track.stop);else mapDraw(null,0,lie);
  }
 }
@@ -3127,7 +3582,8 @@ function frame(time){
  mark(65,'backswing');mark(s.impact,m.r.shot.power==='Drive'?'drive':'chip');
  if(air)mark(s.delay+air.flight,'croc');
  const down=m.time-real+m.r.flight;
- mark(down,'bounce');mark(down+m.r.ground*.44,'roll');
+ if(m.r.trouble)mark(down,m.r.trouble);
+ else{mark(down,'bounce');mark(down+m.r.ground*.44,'roll')}
  if(m.r.shot.win)mark(down+m.r.ground-60,'cup');
  if(m.r.shot.fetched){mark(down+m.r.ground+112,'bark');mark(down+m.r.ground+888,'pickup')}
  m.sounded=m.time;
@@ -3138,7 +3594,7 @@ function frame(time){
  raf=requestAnimationFrame(frame)
 }
 function startFlight(g,shot,finish){
- const origin=Swing.position()||{x:course.axis((g.distance-g.left-shot.steps)*STEP),z:(g.distance-g.left-shot.steps)*STEP};
+ const initialZ=course.zAt(g.distance-g.left-shot.steps);const origin=Swing.position()||{x:course.axis(initialZ),z:initialZ};
  Swing.setup(origin);
  const r=track=plan(g,shot,origin);
  if(shot.croc&&shot.miss)r.lead=plan(g,shot,origin,true);
@@ -3153,6 +3609,8 @@ function preview(hole,design,canvas,tee){
  const distance=hole===9?9:2*design.par-1;
  const c=island(hole,distance,design,!tee),a=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  if(tee){course=c;owner=track=null}
+ const editor=canvas.id==='design';
+ if(editor)canvas.materialAt=(p,pad=0)=>c.paint?.pick(p.x,p.z*c.len,pad);
  const x=z=>w*(.09+.82*z/c.len),y=u=>h*(.5+u/120);
  a.save();a.fillStyle=c.colors.sea;a.fillRect(0,0,w,h);
  a.setTransform(0,h/(120*SCALE),.82*w/(c.len*SCALE),0,x(-Z0),y(-HALF));
@@ -3176,12 +3634,24 @@ function preview(hole,design,canvas,tee){
  const pts=Array.from({length:98},(_,i)=>[x(i*c.len/97),y(c.axis(i*c.len/97))]);
  a.save();a.setLineDash([9,9]);line(a,pts,'#1938488a',5);line(a,pts,'#fffadc',2.7);a.restore();
  for(let i=1;i<distance;i++){
-    const u=x(i*STEP),v=y(c.axis(i*STEP));oval(a,u,v,6,6,'#153443');oval(a,u,v,4,4,'#fff8ca')
+    const u=x(c.zAt(i)),v=y(c.axis(c.zAt(i)));if(editor){
+       const scale=canvas.clientHeight?canvas.clientWidth/canvas.clientHeight*h/w:1;
+       a.save();a.translate(u,v);a.scale(1,scale);
+       const active=canvas.dataset.mode==='route';
+       oval(a,0,1,active?14:11,active?14:11,'#092638c0');
+       oval(a,0,0,active?12:9,active?12:9,'#fff');
+       oval(a,0,0,active?10:7,active?10:7,active?'#bd0918':'#e39502');
+       if(active){a.fillStyle='white';a.font='bold 14px Segoe UI';a.textAlign='center';a.fillText(i,0,5)}
+       else oval(a,0,0,4,4,'#fff4b2');
+       a.restore()
+    }else{oval(a,u,v,6,6,'#153443');oval(a,u,v,4,4,'#fff8ca')}
  }
  const tx=x(0),ty=y(c.axis(0)),fx=x(c.len),fy=y(c.flag.x);
- oval(a,tx,ty,15,15,'#071d38');oval(a,tx,ty,11,11,'#fffde0');oval(a,fx,fy,12,7,'#071d38');
+ const ratio=editor&&canvas.clientHeight?canvas.clientWidth/canvas.clientHeight*h/w:1;
+ oval(a,tx,ty,14,14*ratio,'#071d38');oval(a,tx,ty,11,11*ratio,'#fffde0');oval(a,fx,fy,12,7*ratio,'#071d38');
+ a.save();a.translate(fx,fy);a.scale(1,Math.min(1.7,ratio));a.translate(-fx,-fy);
  line(a,[[fx,fy],[fx,fy-50]],'#081e43',7);line(a,[[fx,fy],[fx,fy-50]],'#fffae4',3);
- a.beginPath();a.moveTo(fx+2,fy-50);a.lineTo(fx+39,fy-37);a.lineTo(fx+2,fy-24);a.closePath();a.lineWidth=3;a.strokeStyle='#812744';a.stroke();a.fillStyle='#ff553b';a.fill();
+ a.beginPath();a.moveTo(fx+2,fy-50);a.lineTo(fx+39,fy-37);a.lineTo(fx+2,fy-24);a.closePath();a.lineWidth=3;a.strokeStyle='#812744';a.stroke();a.fillStyle='#ff553b';a.fill();a.restore();
  if(!tee)return;
  Swing.setup({x:c.axis(0),z:0});
  tee.getContext('2d').drawImage($('course'),0,0,tee.width,tee.height)
@@ -3214,7 +3684,11 @@ function aim(g,shot){
  chart.restore();
  return r;
 }
-return {aim,sync,startFlight,preview,checkpoint,resume,active:()=>!!motion,refresh:()=>{if(motion)motion.last=null}};
+function danger(g,shot){
+ if(!shot?.miss||shot.croc||!course)return null;
+ return plan(g,shot,lieNow(g)).trouble
+}
+return {aim,sync,startFlight,preview,checkpoint,resume,danger,active:()=>!!motion,refresh:()=>{if(motion)motion.last=null}};
 })();
 
 
@@ -3233,8 +3707,9 @@ function apply(){
   phase('shot');hud();$('burst').hidden=true;
   const shot=last;
   hub(shot.kind,shot.power);
-  const notice=shot.miss?(shot.croc?'Spit-back!':'Miss!'):shot.ace?'Hole in one!':shot.pin?'Pinpoint!':shot.win?'In the cup!':shot.pressed?'Press wins!':shot.kind+'  +'+shot.steps+(shot.steps===1?' step':' steps');
-  const takeaway=shot.fetched?'Keep an eye on the ball.':explain(shot);
+  const trap=CourseView.danger(g,shot);
+  const notice=snatched(shot)?'Croc attack!':trap?dangerName(trap)+'!':shot.miss?(shot.croc?'Spit-back!':'Miss!'):shot.ace?'Hole in one!':shot.pin?'Pinpoint!':shot.win?'In the cup!':shot.pressed?'Press wins!':shot.kind+'  +'+shot.steps+(shot.steps===1?' step':' steps');
+  const takeaway=shot.fetched?'Keep an eye on the ball.':trap?escapeTip(trap):explain(shot);
   cue(notice,takeaway,act('skip','Skip'));
   put('details','<b>Gold shows the flight path.</b><br>Mint shows the roll after landing.');
   const finish=()=>{if(shot.fetched)fetchReward();else if(shot.win||shot.loss)result();else ready()};
@@ -3337,7 +3812,8 @@ function help(){
   <p><b>Eddie’s stars.</b> Every third hole has an optional challenge. Earn all six in one round for bragging rights.</p>
   <div class="odds">${Object.keys(odds).map((key,i)=>`<b style="--slice:${colors[i]}">${key}</b><strong>${odds[key]*5}%</strong><span>${rules[i]}</span>`).join('')}</div>
   <p><b>Rewards.</b> Each hole pays 2 coins, plus 2 per shot under par. A hole in one adds 8 coins and a respin. Each respin over three pays 2 coins. The cart opens every third hole and after a Cart spin, except after the last hole.</p>
-  <p><b>Hole 9.</b> On the first shot, Chip for a safe step and an extra respin or Drive for four steps. The crocodile leaves after you commit.</p>
+  <p><b>Sand and water.</b> A Miss can fall into a nearby bunker or pond. Check the map before keeping it. Sand shortens the base Drive by one step, down to a minimum of one. A low angle helps. In water you can move at most one step unless you land an Ace on a Drive. A Chip or a lob of 60° or higher guarantees an escape. Press returns on dry ground.</p>
+  <p><b>Hole 9.</b> Chip for a safe step and an extra respin or Drive for four. A Miss comes straight back. After Keep, even a clean opening Drive or Short shot has a ${crocOdds} chance of being snatched. Chips and Aces slip past. A snatch cancels the reward and costs a shot unless Marx saves it. The croc only gets one try.</p>
   <p><b>Points.</b> Earn 100 per cleared hole, 50 per stroke below par, 200 for an ace and 75 per star. Finish all 18 to set a personal best for that course in this browser.</p>
   <p><b>Keys.</b> Arrows adjust the angle, Shift moves by 5°. W rolls power. Space starts and stops the meter, skips animations or keeps a result. R takes a respin or Press. Number keys select clubs or upgrades. Press ? for help.</p>`);
   $('exit').hidden=!g;$('modal').showModal();$('modal').scrollTop=0;
@@ -3394,7 +3870,7 @@ document.addEventListener('keydown',event=>{
 const CourseBrain=(()=>{
  const clip=(n,a,b)=>Math.max(a,Math.min(b,n)),round=n=>Math.round(n*1000)/1000;
  const invalid=()=>{throw Error("That design was incomplete or outside the editor limits. Try a simpler request.")};
- const shapes={par:[3,5],bend:[-32,32],width:[10,27],tee:[-20,20],pin:[-20,20]};
+ const shapes={par:[3,5],bend:[-32,32],width:[10,42],tee:[-20,20],pin:[-20,20]};
  const kinds=['water','sand','palm','flower','grass'],themes=['lagoon','sunset','dusk'];
  function num(v,a,b){if(!Number.isFinite(v)||v<a||v>b)invalid();return round(v)}
  function list(v,n){if(!Array.isArray(v)||v.length>n)invalid();return v}
@@ -3426,7 +3902,7 @@ const CourseBrain=(()=>{
    if(h.path){h.path[0]=h.tee;h.path[12]=h.pin}
    if('features' in p)h.features=list(p.features,100).map(feature);
    if('add' in p)h.features.push(...list(p.add,100).map(feature));
-   if(h.features.length>100)throw Error('This hole holds 100 features. Erase a few before adding more.');
+   if(h.features.length>400)throw Error('A hole can hold 400 brush points. Undo a brush stroke to make room.');
    return h;
  }
  function base(i){
@@ -3501,7 +3977,7 @@ const CourseBrain=(()=>{
    if(/\b(?:hard|harder|challenging|difficult|expert|championship|brutal)\b/.test(s)){h.width=11;h.stock=true;hit=true}
    if(/\b(?:easy|easier|forgiving|beginner|simple|gentle)\b/.test(s)){h.width=24;h.stock=false;hit=true}
    if(/\b(?:wide|wider|widen|broad|broader|narrow|narrower|tight|tighter|tighten)\b/.test(s)){
-     h.width=clip(h.width+(/narrow|tight/.test(s)?-5:5),10,27);hit=true;
+     h.width=clip(h.width+(/narrow|tight/.test(s)?-5:5),10,42);hit=true;
    }
    const width=s.match(/\b(?:width|fairway)\s*(?:to|of|=)?\s*(\d+)/);
    if(width){h.width=Number(width[1]);hit=true}
@@ -3555,7 +4031,7 @@ const CourseBrain=(()=>{
    if(!hit&&!(all&&/\b(?:round|course|holes|varied|variety|random|mix)\b/.test(s)))throw Error('Try a dogleg, par, fairway width, pin position, sunset, palms, ponds or bunkers.');
    return patch({},h);
  }
- const instruction='Design golf holes. Reply with JSON only, never scripts. A hole patch includes only fields you edit: par integer 3..5, bend -32..32 (negative left), width 10..27, tee and pin -20..20 lateral x in metres, path null or 13 x coordinates -38..38 from tee to pin (overrides bend), stock boolean for default hazards, theme lagoon/sunset/dusk. landscape and palette independently accept one of '+Tour.places.map(t=>t.key).join(', ')+'. Add new scenery with add:[{"kind":"sand","x":-14,"z":0.85,"r":6}]. kind water/sand/palm/flower/grass, absolute x -46..46 (left negative), z fraction from 0 tee to 1 pin, radius r 2..16. Centerline x=tee*(1-z)+pin*z+bend*sin(pi*z). Avoid blocking it. Use features instead of add to replace all custom scenery.';
+ const instruction='Design golf holes. Reply with JSON only, never scripts. A hole patch includes only fields you edit: par integer 3..5, bend -32..32 (negative left), width 10..42, tee and pin -20..20 lateral x in metres, path null or 13 x coordinates -38..38 from tee to pin (overrides bend), stock boolean for default hazards, theme lagoon/sunset/dusk. landscape and palette independently accept one of '+Tour.places.map(t=>t.key).join(', ')+'. Add new scenery with add:[{"kind":"sand","x":-14,"z":0.85,"r":6}]. kind water/sand/palm/flower/grass, absolute x -46..46 (left negative), z fraction from 0 tee to 1 pin, radius r 2..16. Centerline x=tee*(1-z)+pin*z+bend*sin(pi*z). Avoid blocking it. Use features instead of add to replace all custom scenery.';
  async function ai(input,hole,all,signal,model){
    const ctrl=new AbortController(),abort=()=>ctrl.abort();
    signal?.addEventListener('abort',abort,{once:true});
@@ -3722,7 +4198,7 @@ const Studio=(()=>{
  $('sfile').onchange=async e=>{
    const f=e.target.files[0];e.target.value='';if(!f)return;
    try{
-     if(f.size>500000)throw Error();
+     if(f.size>4000000)throw Error();
      const data=restore(JSON.parse(await f.text()));if(!shelf.open)return;
      readSlots();createSlot(data);previewIndex=0;libraryView();SFX.play('apply')
    }catch{$('slotStatus').textContent='Could not load that file. Choose a Rough Odds course JSON.'}
@@ -3744,18 +4220,31 @@ const Studio=(()=>{
  move:['Move','M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4'],
  erase:['Erase','M3 14L14 3l7 7-11 11H8zM8 10l7 7M10 21h11']
  };
- const hint={line:'Drag from tee to flag to draw the fairway. Click a section to bend it.',pin:'Click or drag near the green to move the flag left or right.',tee:'Click or drag near the start to move the tee left or right.'};
- const cur=()=>state.holes[at],log=t=>$('elog').textContent=t;
+ const hint={line:'Paint to widen the fairway anywhere. Width changes the whole strip. Use Route to move landing points.',
+ route:'Drag one numbered point at a time. The tee and flag stay at opposite ends. The fairway stays put.',
+ erase:'Brush along an edge to trim it. Auto follows the surface where you start. Pick a layer for precision.',pin:'Click or drag near the green to move the flag left or right.',tee:'Click or drag near the start to move the tee left or right.'};
+ let toast;
+ const cur=()=>state.holes[at],log=t=>{
+   $('elog').textContent=t;clearTimeout(toast);
+   const msg=$('feedback');msg.textContent=t;msg.hidden=!t||!$('helper').hidden;
+   toast=setTimeout(()=>msg.hidden=true,3600)
+ };
+ function help(open){
+   $('assistantTab').setAttribute('aria-expanded',open);
+   $('helper').hidden=!open;
+   if(open){$('feedback').hidden=true;$('eprompt').focus({preventScroll:true})}
+   else $('assistantTab').focus({preventScroll:true})
+ }
  function clean(h){
-   if(!h||![3,4,5].includes(h.par)||!Array.isArray(h.features)||h.features.length>100)throw Error('Invalid hole data.');
+   if(!h||![3,4,5].includes(h.par)||!Array.isArray(h.features)||h.features.length>400)throw Error('Invalid hole data.');
    const num=(v,a,b)=>{if(!Number.isFinite(v))throw Error('Invalid coordinate.');return clamp(v,a,b)};
    const path=h.path==null?null:h.path.map(x=>num(x,-38,38));if(path&&path.length!==13)throw Error('Invalid route.');
    const tee=num(h.tee,-20,20),pin=num(h.pin,-20,20);if(path){path[0]=tee;path[12]=pin}
-   return {par:h.par,width:num(h.width,10,27),bend:num(h.bend,-32,32),tee,pin,path,stock:!!h.stock,
+   return {par:h.par,...Sculpt.clean(h),width:num(h.width,10,42),bend:num(h.bend,-32,32),tee,pin,path,stock:!!h.stock,
    ...(Tour.get(h.landscape)?{landscape:h.landscape}:{}),...(Tour.get(h.palette)?{palette:h.palette}:{}),
    theme:['lagoon','sunset','dusk'].includes(h.theme)?h.theme:'lagoon',features:h.features.map(f=>{
      if(!['sand','water','palm','flower','grass'].includes(f.kind))throw Error('Unknown feature.');
-     return {kind:f.kind,x:num(f.x,-46,46),z:num(f.z,0,1),r:num(f.r,2,16)}
+     return {kind:f.kind,x:num(f.x,-46,46),z:num(f.z,0,1),r:num(f.r,1,18)}
    })};
  }
  function restore(s){
@@ -3771,7 +4260,7 @@ const Studio=(()=>{
    undo.push(prev);if(undo.length>48)undo.shift();redo=[];version++;save();draw()
  }
  function history(from,to){
-   if(!from.length)return;to.push(snap());({state,at,linked}=from.pop());version++;save();draw();log(from===undo?'Undone.':'Redone.')
+   if(stroke||!from.length)return;to.push(snap());({state,at,linked}=from.pop());version++;save();draw();log(from===undo?'Undone.':'Redone.')
  }
  function bind(){
   ui.innerHTML=`<div class="bar top"><h2>Course <i>editor</i></h2>
@@ -3779,12 +4268,12 @@ const Studio=(()=>{
    <button id="estore" class="push">Save course</button><button id="ebrowse">My courses</button><button id="eload">Import</button><input id="efile" type="file" accept=".json" hidden><button id="eexport">Export</button>
    <button id="etest">Test hole</button><button id="eround" class="gold">Play 18</button><button id="ex" aria-label="Return to title">✕</button></div>
    <div class="holes"><span class="kicker">Holes</span>${pars.map((_,i)=>`<button data-hole="${i}" aria-label="Hole ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div>
-   <div class="work"><section class="workspace"><div class="bar"><h3 id="enumber"></h3><span class="meta" id="edist"></span><button class="push" id="eundo">↶ Undo</button><button id="eredo">↷ Redo</button><button id="ereset">Reset hole</button></div>
-   <div class="world"><canvas id="design" width="1080" height="510" aria-label="Draw here, tee on the left and flag on the right"></canvas><canvas id="pointerLayer" width="1080" height="510"></canvas></div>
+   <div class="work"><section class="workspace"><div class="bar"><h3 id="enumber"></h3><span class="meta" id="edist"></span><button id="eroute" data-tool="route" class="push"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 17h7q6 0 4-5t-7-2q-8 3-7-7"/></svg>Route</button><button id="assistantTab" aria-expanded="false" aria-controls="helper">Design caddie</button><button id="eundo">↶ Undo</button><button id="eredo">↷ Redo</button><button id="ereset">Reset hole</button></div>
+   <div class="world"><div id="feedback" role="status" hidden></div><canvas id="design" width="1080" height="510" aria-label="Draw here, tee on the left and flag on the right"></canvas><canvas id="pointerLayer" width="1080" height="510"></canvas></div>
    <div class="tools">${Object.entries(tools).map(([k,[label,d]])=>`<button data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${label}</button>`).join('')}</div>
    <div class="bar settings"><label>Par <select id="epar"><option>3</option><option>4</option><option>5</option></select></label>
-   <label>Width<input id="ewidth" type="range" min="10" max="27" step="1"></label><label>Brush<input id="ebrush" type="range" min="3" max="15" value="8"></label>
-   <label hidden>Target <select id="epart"><option value="group">Group</option><option value="single">Single</option></select></label>
+   <label>Width<input id="ewidth" type="range" min="10" max="42" step="1"></label><label>Brush<input id="ebrush" type="range" min="1" max="18" value="7"></label>
+   <label hidden>Layer <select id="ecut"><option value="">Auto</option><option value="sand">Sand</option><option value="water">Pond</option><option value="fairway">Fairway</option><option value="grass">Turf</option><option value="plants">Plants</option></select></label><label hidden>Target <select id="epart"><option value="group">Group</option><option value="single">Single</option></select></label>
    <label><input type="checkbox" id="estock">Stock hazards</label>
    <select id="elayout" aria-label="Replace this hole layout" title="Replace the layout on this hole. Undo restores it."><option value="">Layout…</option><option value="local">Destination route</option><option value="isles">Island hop</option><option value="dunes">Dune run</option><option value="grove">Palm river</option></select></div>
    <div class="bar scenery">
@@ -3793,21 +4282,21 @@ const Studio=(()=>{
     <label>Light <select id="etheme" aria-label="Lighting"><option value="lagoon">Lagoon</option><option value="sunset">Sunset</option><option value="dusk">Twilight</option></select></label>
    </div>
    <p class="status" style="margin-top:.6em" id="ehint"></p></section>
-   <aside><div class="bar"><span class="kicker">Tee view</span><span class="meta push" id="eparsum"></span></div><canvas id="eview" width="640" height="360"></canvas>
+   <aside id="helper" hidden><div class="bar"><button id="closeHelp" aria-label="Close design caddie">×</button><span class="kicker">Tee view</span><span class="meta push" id="eparsum"></span></div><canvas id="eview" width="640" height="360"></canvas>
    <div class="bar"><h3>Design caddie</h3><select id="ebrain" aria-label="Prompt engine" class="push"><option value="commands">Offline commands</option><option value="ai">Local AI · LM Studio</option></select></div>
    <div class="meta" id="ehelp"></div><textarea id="eprompt" aria-label="Describe a course change" rows="3" maxlength="1000" placeholder="Try a par 4 dogleg left with two bunkers near the green and a pond on the right."></textarea>
    <div class="bar examples"><button data-idea="Par 4 dogleg left with two bunkers near the green and a pond on the right">Dogleg left</button><button data-idea="Make an island green at sunset">Island green</button><button data-idea="Make the fairway wider and add palms on both sides">More palms</button></div>
    <div class="bar"><select id="escope" aria-label="Change scope"><option value="hole">Edit this hole</option><option value="round">Build all 18</option></select><button id="eapply" class="apply">Apply changes</button></div>
    <p id="elog" role="status"></p></aside></div>
-   <div class="tail meta">Play from the white tee to the red flag. Dots mark landing steps. Par sets the shot limit. Scenery adds no stroke penalties. Hole 9 keeps the crocodile.</div>`;
+   <div class="tail meta">Dots mark safe landings. Paint sand or water near the route to catch misses. Sand shortens drives. Water limits recovery to one step. The crocodile guards hole 9.</div>`;
    try{const s=localStorage.getItem(key);if(s){const o=JSON.parse(s);state=restore(o);linked=typeof o.linked==='string'?o.linked:null}}catch{}
    $('ename').onchange=()=>{const prev=snap();state.name=$('ename').value.trim()||'My course';commit(prev)};
    $('estore').onclick=saveBox;$('ebrowse').onclick=shelfOpen;$('ex').onclick=exit;$('etest').onclick=()=>play(true);$('eround').onclick=()=>play(false);
    ui.querySelectorAll('[data-hole]').forEach(b=>b.onclick=()=>{at=+b.dataset.hole;version++;draw();log('')});
-   ui.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;controls()});
+   ui.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{const redraw=(tool==='route')!==(b.dataset.tool==='route');tool=b.dataset.tool;log('');controls();$('design').style.cursor='crosshair';if(redraw)CourseView.preview(at+1,cur(),$('design'),$('eview'))});
    ui.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{$('eprompt').value=b.dataset.idea;$('eprompt').focus()});
    for(const k of ['par','width','stock','theme'])$('e'+k).onchange=e=>{
-      const prev=snap();cur()[k]=k==='theme'?e.target.value:k==='stock'?e.target.checked:+e.target.value;commit(prev)
+      const prev=snap();cur()[k]=k==='theme'?e.target.value:k==='stock'?e.target.checked:+e.target.value;if(k==='par'&&cur().route)cur().route=Sculpt.chain(cur(),Terrain.span(cur(),at+1)).slice(1,-1);commit(prev)
    };
    for(const k of ['landscape','palette'])$('e'+k).onchange=e=>{
      const prev=snap();
@@ -3821,7 +4310,7 @@ const Studio=(()=>{
      const prev=snap(),name=e.target.selectedOptions[0].textContent;
      const keep=cur().theme;
      const source=key==='local'?Tour.layout(Tour.at(at+1,cur()).index+1):Terrain.layout(key,cur().par);
-     Object.assign(cur(),source,{theme:keep});e.target.value='';
+     delete cur().route;delete cur().marks;Object.assign(cur(),source,{theme:keep});e.target.value='';
      commit(prev);log(name+' applied to hole '+(at+1)+'. Undo restores the previous layout.')
    };
    $('ereset').onclick=()=>{const prev=snap();state.holes[at]=basic(at);commit(prev);log('Reset this hole. Undo to bring it back.')};
@@ -3831,14 +4320,14 @@ const Studio=(()=>{
    };
    $('eload').onclick=()=>$('efile').click();$('efile').onchange=async e=>{
      const f=e.target.files[0];e.target.value='';if(!f)return;
-     try{if(f.size>500000)throw Error();const s=restore(JSON.parse(await f.text()));if(ui.hidden)return;const prev=snap();state=s;linked=null;at=0;commit(prev);log('Course imported. Choose Test hole or Play 18.')}
+     try{if(f.size>4000000)throw Error();const s=restore(JSON.parse(await f.text()));if(ui.hidden)return;const prev=snap();state=s;linked=null;at=0;commit(prev);log('Course imported. Choose Test hole or Play 18.')}
      catch{log('That file is not a valid Rough Odds course. Your draft is safe.')}
    };
    $('ebrain').onchange=()=>{$('ehelp').textContent=$('ebrain').value==='ai'?'Sends this prompt and layout only to LM Studio on localhost:1234. Load a chat model, start its server and allow browser access.':'Name a destination or describe the hole. Try “Mount Fuji at sunset with a pond on the right”.'};
    $('ebrain').onchange();$('eapply').onclick=ask;
    $('eprompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}};
    ui.addEventListener('keydown',e=>{
-     if(e.key==='Escape'){e.preventDefault();if(pending)pending.abort();else exit()}
+     if(e.key==='Escape'){e.preventDefault();if(stroke){state=stroke.before.state;stroke=null;draw()}else if(pending)pending.abort();else if(!$('helper').hidden)help(false);else exit()}
      if(e.target.matches('input,textarea,select'))return;
      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)$('eredo').click();else $('eundo').click()}
    });
@@ -3847,25 +4336,43 @@ const Studio=(()=>{
      if(stroke||e.button!==0)return;
      SFX.play('draw');c.setPointerCapture(e.pointerId);const pt=point(e);
      const single=singlePart(e),len=Terrain.span(cur(),at+1);
-     const target=tool==='move'?nearest(pt,len):tool;
-     stroke={before:snap(),pointer:e.pointerId,anchor:pt,single,len,target,r:+$('ebrush').value,
+     const r=+$('ebrush').value;
+     let target=tool==='move'?nearest(pt,len):tool;
+     const handle=Sculpt.nearest(cur(),len,pt,tool!=='route');
+     if(tool==='move'&&handle>=0&&typeof target!=='number')target='route';
+     const cut=tool==='erase',surface=cut?eraseSurface(pt,len,r):tool==='line'?'fairway':Terrain.paint(tool)?tool:null;
+     stroke={before:snap(),pointer:e.pointerId,anchor:pt,single,len,target,r,handle,cut,surface,
        indices:typeof target==='number'?selection(target,len,single):[]};
      sketch(pt)
    };
    c.onpointermove=e=>{
      if(stroke?.pointer===e.pointerId)sketch(point(e));
-     else if(!stroke&&editing())highlight(point(e),singlePart(e))
+     else if(!stroke)cursor(point(e),singlePart(e))
    };
    c.onpointerleave=()=>{if(!stroke)clearLayer()};
    c.onpointerup=e=>{
      if(stroke?.pointer!==e.pointerId)return;
-     sketch(point(e));const {before:prev,full}=stroke;stroke=null;
+     sketch(point(e));const {before:prev,full,capped}=stroke;stroke=null;
      if(JSON.stringify(cur())!==JSON.stringify(prev.state.holes[at])){commit(prev);log('')}else draw();
-     if(full)log('This hole has 100 brush points. Erase a group to make room.')
+     if(full||capped)log('Brush limit reached for this hole. Undo an edit or choose another hole.')
    };
    c.onlostpointercapture=c.onpointercancel=e=>{
      if(stroke?.pointer===e.pointerId){state=stroke.before.state;stroke=null;draw()}
    };
+   $('assistantTab').onclick=()=>help($('helper').hidden);
+   $('closeHelp').onclick=()=>help(false);
+   ui.addEventListener('pointerdown',ev=>{
+     if(!$('helper').hidden&&!ev.target.closest('#helper,#assistantTab')){
+       $('helper').hidden=true;$('assistantTab').setAttribute('aria-expanded','false')
+     }
+   },true);
+   $('design').setAttribute('aria-describedby','ehint');
+   $('ewidth').oninput=()=>{
+     $('ewidth').nextElementSibling.value=$('ewidth').value;
+     CourseView.preview(at+1,{...cur(),width:+$('ewidth').value},$('design'),null)
+   };
+   $('ebrush').oninput=()=>$('ebrush').nextElementSibling.value=$('ebrush').value;
+   for(const id of ['ebrush','ewidth'])$(id).after(document.createElement('output'));
    SFX.bind();Music.bind();init=true;
  }
  function controls(){
@@ -3874,7 +4381,7 @@ const Studio=(()=>{
      b.classList.toggle('is',active);b.setAttribute('aria-pressed',active)
    }
    clearLayer();
-   $('ebrush').parentElement.hidden=editing();
+   $('ebrush').parentElement.hidden=editing()||tool==='route';$('ecut').parentElement.hidden=tool!=='erase';$('design').dataset.mode=tool;
    $('epart').parentElement.hidden=!editing();
    $('ehint').textContent=hint[tool]||(editing()?
      (tool==='move'?'Drag to move. ':'Drag to remove. ')+($('epart').value==='single'?'Single edits one point or plant. Hold Shift for the group.':'Group edits connected features. Hold Shift for one point or plant.'):
@@ -3891,7 +4398,7 @@ const Studio=(()=>{
    $('epalette').options[0].textContent='Local · '+Tour.at(at+1,h).palette;
    Tour.swatch($('eswatch'),at+1,h);
    $('eparsum').textContent='Course par '+state.holes.reduce((n,h)=>n+h.par,0);
-   $('epar').value=h.par;$('estock').checked=h.stock;$('ewidth').value=h.width;$('etheme').value=$('eview').dataset.look=h.theme;
+   $('ewidth').nextElementSibling.value=h.width;$('ebrush').nextElementSibling.value=$('ebrush').value;$('epar').value=h.par;$('estock').checked=h.stock;$('ewidth').value=h.width;$('etheme').value=$('eview').dataset.look=h.theme;
    $('pointerLayer').getContext('2d').clearRect(0,0,1080,510);
    CourseView.preview(at+1,h,$('design'),$('eview'))
  }
@@ -3899,7 +4406,7 @@ const Studio=(()=>{
    const b=$('design').getBoundingClientRect();
    return {x:clamp(120*((e.clientY-b.top)/b.height-.5),-46,46),z:clamp(((e.clientX-b.left)/b.width-.09)/.82,0,1)}
  }
- const editing=()=>tool==='move'||tool==='erase';
+ const editing=()=>tool==='move';
  const singlePart=e=>($('epart').value==='single')!==e.shiftKey;
  const layer=()=>$('pointerLayer').getContext('2d');
  const clearLayer=()=>layer().clearRect(0,0,1080,510);
@@ -3907,12 +4414,33 @@ const Studio=(()=>{
    const h=cur(),count=Terrain.count(h,at+1);
    $('edist').textContent=(at===8?'Crocodile · 9':h.par*2-1)+' steps · '+(h.par+2)+' shots'+(count?' · '+count+(count===1?' group':' groups'):'')
  }
+ function eraseSurface(pt,len,r){
+   if($('ecut').value)return $('ecut').value;
+   if(cur().features.some(f=>Terrain.plant(f.kind)&&Terrain.dist(f,pt,len)<=Math.max(r,f.r*.65)))return 'plants';
+   return $('design').materialAt(pt,0)||$('design').materialAt(pt,r*.87)||'fairway'
+ }
+ function cursor(pt,single){
+   if(editing()){highlight(pt,single);return}
+   clearLayer();
+   const len=Terrain.span(cur(),at+1),r=+$('ebrush').value,c=$('design');
+   if(tool==='route'){
+     c.style.cursor=Sculpt.nearest(cur(),len,pt,true)>=0?'grab':'crosshair';return
+   }
+   c.style.cursor='crosshair';
+   if(tool==='tee'||tool==='pin')return;
+   const a=layer(),x=1080*(.09+.82*pt.z),y=510*(.5+pt.x/120);
+   a.save();a.beginPath();a.ellipse(x,y,1080*.82*r/len,510*r/120,0,0,2*Math.PI);
+   a.fillStyle=tool==='erase'?'#f507262a':'#fff5';a.fill();
+   a.lineWidth=4;a.strokeStyle='#092638aa';a.stroke();a.lineWidth=2;a.strokeStyle='#fff';a.stroke();a.restore()
+ }
  function nearest(pt,len){
    const h=cur();
    if(tool==='move'){
      for(const key of ['tee','pin'])if(Terrain.dist(pt,{x:h[key],z:key==='tee'?0:1},len)<6)return key
    }
-   return Terrain.near(h.features,pt,len)
+   const found=Terrain.near(h.features,pt,len);
+   if(found!==null&&Terrain.paint(h.features[found].kind)&&Sculpt.field(h,len,h.features[found].kind)?.(pt.x,pt.z*len)<0)return null;
+   return found
  }
  function selection(i,len,single){
    return single?[i]:Terrain.groups(cur().features,len).find(group=>group.includes(i))
@@ -3940,6 +4468,18 @@ const Studio=(()=>{
    for(const i of s.indices){
      const q=base[i];dx=clamp(dx,-46-q.x,46-q.x);dz=clamp(dz,-q.z,1-q.z)
    }
+   // Move local sculpting marks with the associated material when dragging a group.
+   if(!s.single&&h.marks){
+     const before=s.before.state.holes[at],kind=base[s.indices[0]]?.kind;
+     before.marks.forEach((m,j)=>{
+       if(m.kind!==kind)return;
+       const near=s.indices.some(i=>{
+         for(let k=0;k<m.points.length;k+=2)if(Terrain.dist(base[i],{x:m.points[k],z:m.points[k+1]},s.len)<base[i].r+m.r+1)return true;
+         return false
+       });
+       if(near)h.marks[j].points=m.points.map((v,k)=>Number((k%2?clamp(v+dz,0,1):clamp(v+dx,-46,46)).toFixed(4)))
+     })
+   }
    for(const i of s.indices){
      const q=base[i];h.features[i].x=q.x+dx;h.features[i].z=q.z+dz
    }
@@ -3947,30 +4487,29 @@ const Studio=(()=>{
  function dab(pt,s,h){
    const {target:kind,r,len}=s;
    if(kind==='erase'){
-     const i=Terrain.near(h.features,pt,len);if(i===null)return;
-     const remove=new Set(selection(i,len,s.single));
-     h.features=h.features.filter((_,index)=>!remove.has(index));return
+     if(s.surface==='plants')h.features=h.features.filter(f=>!Terrain.plant(f.kind)||Terrain.dist(f,pt,len)>Math.max(r,f.r*.65));
+     return
    }
    const gap=Terrain.plant(kind)?.64:.39;
    if(h.features.some(f=>f.kind===kind&&Terrain.dist(f,pt,len)<Terrain.spacing(kind,Math.min(f.r,r))*gap&&f.r>=r*.8))return;
-   if(h.features.length>=100){s.full=true;return}
+   if(h.features.length>=400){s.full=true;return}
    h.features.push({...pt,kind,r})
  }
  function sketch(pt){
    const h=cur(),s=stroke,prev=s.prev,k=s.target;
    if(k===null){log('Start on a placed feature, the tee or the flag.');return}
    if(prev&&Terrain.dist(prev,pt,s.len)<.01)return;
-   if(k==='line'){
-     if(!h.path)h.path=Array.from({length:13},(_,i)=>clamp(h.tee+(h.pin-h.tee)*i/12+Math.sin(Math.PI*i/12)*h.bend,-38,38));
-     const i=clamp(Math.round(pt.z*12),1,11),j=prev?clamp(Math.round(prev.z*12),1,11):i;
-     for(let n=Math.min(i,j);n<=Math.max(i,j);n++)h.path[n]=clamp(i===j?pt.x:prev.x+(pt.x-prev.x)*(n-j)/(i-j),-38,38);
+   if(k==='route'){
+     Sculpt.drag(h,s,pt)
+   }else if(k==='line'||(k==='erase'&&s.surface!=='plants')){
+     Sculpt.append(h,s,pt)
    }else if(k==='tee'||k==='pin'){
      h[k]=clamp(pt.x,-20,20);if(h.path)h.path[k==='tee'?0:12]=h[k]
    }else if(typeof k==='number')translate(pt,s,h);
    else{
      // Integrate distance along the pointer path so speed and monitor refresh
      // rate never determine whether a lake is continuous or a grove is dense.
-     const gap=k==='erase'?3:Terrain.spacing(k,s.r);
+     if(Terrain.paint(k))Sculpt.append(h,s,pt);const gap=k==='erase'?Math.min(3,s.r):Terrain.paint(k)?Math.min(1.12*s.r,Terrain.spacing(k,s.r)):Terrain.spacing(k,s.r);
      if(!prev){dab(pt,s,h);s.until=gap}
      else{
        const d=Terrain.dist(prev,pt,s.len);
@@ -3988,7 +4527,7 @@ const Studio=(()=>{
    requestAnimationFrame(()=>{
      if(stroke!==s)return;
      s.waiting=false;clearLayer();CourseView.preview(at+1,h,$('design'),null);readout();
-     if(tool==='move')highlight(s.prev,s.single)
+     cursor(s.prev,s.single)
    })
  }
  async function ask(){
@@ -4005,7 +4544,7 @@ const Studio=(()=>{
  }
  function open(){
    if(!init)bind();
-   Music.level(.14);
+   $('helper').hidden=true;$('assistantTab').setAttribute('aria-expanded','false');Music.level(.14);
    $('game').hidden=true;ui.hidden=false;draw();save();ui.tabIndex=-1;ui.focus({preventScroll:true})
  }
  function exit(){
@@ -4187,7 +4726,14 @@ const Front=(()=>{
  $('modal').addEventListener('close',watch);
  splash.onclick=screen.onclick=input;
  $('seeDemo').onclick=demo;
- home.inert=true;until=setTimeout(reveal,reduce?1150:3200);
+ home.inert=true;
+ const art=splash.querySelector('img'),frame=art.parentElement;
+ const show=()=>{
+   if(splash.hidden)return;
+   const spill=art.cloneNode(false);spill.className='spill';spill.alt='';spill.setAttribute('aria-hidden','true');frame.prepend(spill);
+   frame.classList.add('visible');until=setTimeout(reveal,reduce?1150:3400)
+ };
+ art.decode().then(show,show);
  return {ride,watch,dismiss};
 })();
 
