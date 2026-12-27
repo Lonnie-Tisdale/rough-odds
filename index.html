@@ -1340,21 +1340,31 @@ const Victory=(()=>{
  const score=g=>g.scores.reduce((n,s)=>n+points(s),0);
  const fmt=n=>n.toLocaleString('en-US');
  const memory=new Map();
- function courseKey(book){
+ function courseKey(book,legacy=false){
    if(!book)return 'rough-odds.best.v1.standard';
-   // Include ordered custom layout data but ignore transient editor state.
-   const data=JSON.stringify(book.map(h=>h&&[h.par,h.width,h.bend,h.tee,h.pin,h.path,h.stock,h.theme,
-     (h.features||[]).map(f=>[f.kind,f.x,f.z,f.r])]));
+   // Preserve the original ordered projection for read-only shared records.
+   const data=JSON.stringify(book.map((h,i)=>{
+     if(!h)return null;
+     const shape=[h.par,h.width,h.bend,h.tee,h.pin,h.path,h.stock,h.theme,
+       (h.features||[]).map(f=>[f.kind,f.x,f.z,f.r])];
+     if(!legacy)shape.push(Tour.at(i+1,h).key,Tour.paint(i+1,h).key,
+       (h.route||[]).map(p=>[p.x,p.z]),(h.marks||[]).map(m=>[m.kind,m.cut,m.r,m.points]));
+     return shape;
+   }));
    let a=5381,b=7919;
    for(let i=0;i<data.length;i++){a=Math.imul(33,a)^data.charCodeAt(i);b=Math.imul(131,b)+data.charCodeAt(i)|0}
-   return 'rough-odds.best.v1.custom.'+(a>>>0)+'.'+(b>>>0);
+   return (legacy?'rough-odds.best.v1.custom.':'rough-odds.best.v2.custom.')+(a>>>0)+'.'+(b>>>0);
  }
- function record(book,total,complete){
+ function record(book,total,complete,final){
    const key=courseKey(book);
-   let best=memory.get(key)||0,saved=true;
+   let best=memory.get(key)||0,saved=true,shared=0;
    try{
      const prev=Number(localStorage.getItem(key));
      if(Number.isSafeInteger(prev)&&prev>best)best=prev;
+     if(book&&final){
+       const old=Number(localStorage.getItem(courseKey(book,true)));
+       if(Number.isSafeInteger(old)&&old>0)shared=old;
+     }
    }catch{saved=false}
    const fresh=complete&&total>best;
    if(fresh){
@@ -1362,7 +1372,7 @@ const Victory=(()=>{
      memory.set(key,best);
      try{localStorage.setItem(key,String(best))}catch{saved=false}
    }
-   return {best,saved,fresh};
+   return {best,saved,fresh,shared};
  }
  const style=document.createElement('style');
  style.textContent=`
@@ -1436,7 +1446,7 @@ const Victory=(()=>{
    hide();
    const menu=$('menu'),rows=g.scores,s=rows[rows.length-1];if(!s)return;
    const test=g.testHole||g.practice||g.demo,complete=!test&&rows.length===18&&rows.every((q,i)=>q.win&&q.hole===i+1);
-   const earned=points(s),total=score(g),rec=test?null:record(g.book,total,complete);
+   const earned=points(s),total=score(g),rec=test?null:record(g.book,total,complete,complete||last.loss);
    $('overlay').classList.add('roWin');$('overlay').scrollTop=0;
    const cell=(label,n,cls='')=>'<div class="'+cls+'"><small>'+label+'</small><b>'+n+'</b></div>';
    const el=document.createElement('div');el.className='roTally';el.setAttribute('role','img');
@@ -1452,7 +1462,8 @@ const Victory=(()=>{
      const relative=par===shots?'Even par':Math.abs(shots-par)+(shots<par?' under par':' over par');
      const detail=complete?'18 holes &middot; '+shots+' strokes &middot; '+relative:rows.filter(q=>q.win).length+' of 18 holes cleared';
      $('scores').insertAdjacentHTML('beforebegin','<div class="roFinal">'+detail+' &middot; '+aces+' ace'+(aces===1?'':'s')+' &middot; '+stars+' star'+(stars===1?'':'s')+
-       (!rec.saved?' &middot; Records last this session only.':!complete?' &middot; Finish all 18 to set a high score.':'')+'</div>');
+       (!rec.saved?' &middot; Records last this session only.':!complete?' &middot; Finish all 18 to set a high score.':'')+
+       (rec.shared?'<br>Earlier best shared across course versions &middot; '+fmt(rec.shared):'')+'</div>');
    }
    if(s.win)celebrate(el,earned,total,complete);
  }
@@ -3902,7 +3913,6 @@ const CourseBrain=(()=>{
    if(h.path){h.path[0]=h.tee;h.path[12]=h.pin}
    if('features' in p)h.features=list(p.features,100).map(feature);
    if('add' in p)h.features.push(...list(p.add,100).map(feature));
-   if(h.features.length>400)throw Error('A hole can hold 400 brush points. Undo a brush stroke to make room.');
    return h;
  }
  function base(i){
@@ -3944,7 +3954,7 @@ const CourseBrain=(()=>{
    if(!targets.length)throw Error('Place a custom '+kind+' feature first. Only placed features can be moved or resized.');
    const dir=sides(part),step=Number(part.match(/(\d+)\s*(?:m\b|meters?|metres?)/)?.[1])||7;
    for(const f of /\b(?:all|both|every|each)\b/.test(part)?targets:targets.slice(-1)){
-     if(shrink||grow)f.r=clip(f.r+(shrink?-3:3),2,16);
+     if(shrink||grow)f.r=clip(f.r+(shrink?-3:3),1,18);
      if(move){
        if(/\b(?:green|pin|flag|end|cup)\b/.test(part))f.z=.89;
        else if(/\b(?:tee|start)\b/.test(part))f.z=.15;
@@ -3985,9 +3995,15 @@ const CourseBrain=(()=>{
    if(/\b(?:s curve|serpentine|zigzag|winding)\b/.test(s)){
      h.path=Array.from({length:13},(_,j)=>round((h.tee*(12-j)+h.pin*j)/12+19*Math.sin(Math.PI*j/6)));hit=true;
    }
-   if(/\b(?:clear everything|remove everything|clear all$|blank|empty)\b/.test(s)){h.stock=false;h.features=[];hit=true}
+   // Remove only the cuts and repaints that belong to a deleted material.
+   function clearMarks(...kinds){
+     if(!h.marks)return;
+     h.marks=h.marks.filter(m=>!kinds.includes(m.kind));
+     if(!h.marks.length)delete h.marks;
+   }
+   if(/\b(?:clear everything|remove everything|clear all$|blank|empty)\b/.test(s)){h.stock=false;h.features=[];clearMarks('water','sand','grass');hit=true}
    if(/\b(?:no|remove|clear|erase|without) (?:all |the )?(?:hazards|obstacles)\b/.test(s)){
-     h.stock=false;h.features=h.features.filter(f=>!['sand','water'].includes(f.kind));hit=true;
+     h.stock=false;h.features=h.features.filter(f=>!['sand','water'].includes(f.kind));clearMarks('sand','water');hit=true;
    }
    const theme=/\b(?:sunset|golden hour|orange|sunrise)\b/.test(s)?'sunset':/\b(?:night|twilight|dusk|evening|dark)\b/.test(s)?'dusk':/\b(?:day|daylight|lagoon|sunny|noon)\b/.test(s)?'lagoon':null;
    if(theme){h.theme=theme;hit=true}
@@ -4012,7 +4028,7 @@ const CourseBrain=(()=>{
      else if(/\b(?:add|place|build|put|create|paint|plant|more|include|give|make|draw)\b/.test(part))deleting=false;
      if(/\bisland green\b/.test(part)){
        hit=true;
-       if(deleting){h.features=h.features.filter(f=>f.kind!=='water');h.stock=false}
+       if(deleting){h.features=h.features.filter(f=>f.kind!=='water');clearMarks('water');h.stock=false}
        else for(let j=-2;j<=2;j++)h.features.push({kind:'water',x:h.pin+j*11,z:.865+.025*j*j,r:12});
      }
      if(h.features.length&&/\b(?:it|that one|last feature)\b/.test(part)&&!names.some(n=>n.test(part))&&!/\b(?:tee|cup|flag|pin)\b/.test(part)){
@@ -4024,12 +4040,18 @@ const CourseBrain=(()=>{
        const kind=kinds[j];hit=true;
        if(deleting){
          h.features=h.features.filter(f=>f.kind!==kind);
+         clearMarks(kind);
          if(j<2)h.stock=false;
        }else if(!revise(h,part,kind))place(h,part,kind,i);
      });
    }
    if(!hit&&!(all&&/\b(?:round|course|holes|varied|variety|random|mix)\b/.test(s)))throw Error('Try a dogleg, par, fairway width, pin position, sunset, palms, ponds or bunkers.');
-   return patch({},h);
+   // Offline commands already edit a copy of a validated editor hole. Never feed
+   // that whole copy through the smaller, rounded model-response format.
+   for(const [k,limits] of Object.entries(shapes))num(h[k],...limits);
+   if(!Number.isInteger(h.par))invalid();
+   if(h.path)for(const x of h.path)num(x,-38,38);
+   return h;
  }
  const instruction='Design golf holes. Reply with JSON only, never scripts. A hole patch includes only fields you edit: par integer 3..5, bend -32..32 (negative left), width 10..42, tee and pin -20..20 lateral x in metres, path null or 13 x coordinates -38..38 from tee to pin (overrides bend), stock boolean for default hazards, theme lagoon/sunset/dusk. landscape and palette independently accept one of '+Tour.places.map(t=>t.key).join(', ')+'. Add new scenery with add:[{"kind":"sand","x":-14,"z":0.85,"r":6}]. kind water/sand/palm/flower/grass, absolute x -46..46 (left negative), z fraction from 0 tee to 1 pin, radius r 2..16. Centerline x=tee*(1-z)+pin*z+bend*sin(pi*z). Avoid blocking it. Use features instead of add to replace all custom scenery.';
  async function ai(input,hole,all,signal,model){
@@ -4075,7 +4097,11 @@ const CourseBrain=(()=>{
    const changes=Array.from({length:all?18:1},(_,j)=>{
      const i=all?j+1:index;
      const h=all?base(i):JSON.parse(JSON.stringify(hole));
-     return {index:i,hole:plan?patch(h,plan[j%plan.length]):offline(h,text,i,all)};
+     const par=h.par;
+     if(plan)patch(h,plan[j%plan.length]);else offline(h,text,i,all);
+     if(h.features.length>400)throw Error('A hole can hold 400 brush points. Remove a feature to make room.');
+     if(h.route&&par!==h.par)h.route=Sculpt.chain(h,Terrain.span(h,i)).slice(1,-1);
+     return {index:i,hole:h};
    });
    const h=changes[0].hole;
    const summary=all?'Built 18 holes, par '+changes.reduce((n,c)=>n+c.hole.par,0)+'.':
